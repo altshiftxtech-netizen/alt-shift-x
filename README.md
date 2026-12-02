@@ -101,3 +101,9 @@ Open [Base44.com](http://Base44.com) and click on Publish.
 Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
 
 Support: [https://app.base44.com/support](https://app.base44.com/support)
+
+
+## Windows 11 Native Setup & Troubleshooting
+- MTU Clamping: Get-NetIPInterface -InterfaceAlias 'Wi-Fi*' | Set-NetIPInterface -NlMtu 1380
+- Camera Air-Gap: Get-PnpDevice -Class 'Camera' | Disable-PnpDevice -Confirm:$false
+- Desktop path detection: [Environment]::GetFolderPath('Desktop')
