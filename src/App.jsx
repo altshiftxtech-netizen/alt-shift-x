@@ -15,6 +15,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import NoIndexRoute from '@/components/NoIndexRoute';
 import SuiteComponentProvider from '@/components/suite/bridges/SuiteComponentProvider';
 // Add page imports here
+import MobileCodeGateway from '@/pages/MobileCodeGateway';
 import AboutAltShiftXSuite from '@/pages/AboutAltShiftXSuite';
 import SovereignPassPage from '@/pages/SovereignPassPage';
 import Home from './pages/Home';
@@ -222,6 +223,7 @@ const AuthenticatedApp = () => {
       <Route path="/legal/dpa" element={<LegalDpa />} />
       <Route path="/legal/childrens-safety" element={<LegalChildrensSafety />} />
       <Route path="/mobile" element={<MobileApp />} />
+      <Route path="/mobilecode" element={<MobileCodeGateway />} />
       <Route path="/pwa-host/:id" element={<PwaHost />} />
       <Route path="/pwa-viewer/:id" element={<PwaViewer />} />
       <Route path="/warehouse" element={<DeltaWarehouseAscensionStage />} />
