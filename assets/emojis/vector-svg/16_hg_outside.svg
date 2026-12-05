@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="handSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Vertical Knife-Edge Hand Chopping Down Center ("Outs") -->
+  <!-- Forearm -->
+  <path d="M52 120 L76 120 L74 86 L54 86 Z" fill="url(#handSkin)" stroke="#78350F" stroke-width="2.5"/>
+  <!-- Hand Body (Straight Edge Down) -->
+  <path d="M54 86 L54 26 C54 20, 74 20, 74 26 L74 86 Z" fill="url(#handSkin)" stroke="#78350F" stroke-width="2.5"/>
+  <!-- Tightly Pressed Straight Fingers -->
+  <line x1="60" y1="24" x2="60" y2="76" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+  <line x1="68" y1="24" x2="68" y2="76" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>
+  <!-- Thumb Tucked on Edge -->
+  <path d="M48 64 C48 54, 54 52, 54 68 Z" fill="url(#handSkin)" stroke="#78350F" stroke-width="2"/>
+  <!-- Dynamic Motion Chop / Split Indicators (Two Arrows pointing outward) -->
+  <path d="M38 52 L18 52 M26 44 L18 52 L26 60" stroke="#DC2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 52 L110 52 M102 44 L110 52 L102 60" stroke="#DC2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

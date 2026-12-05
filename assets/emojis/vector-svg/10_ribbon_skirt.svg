@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Midnight Navy/Black Skirt Body -->
+  <path d="M46 20 L82 20 L110 110 L18 110 Z" fill="#0B1329" stroke="#020617" stroke-width="2"/>
+  <!-- Traditional 4 Sacred Ribbon Bands (Bottom to Top) -->
+  <!-- 1. White Ribbon (Bottom Hem) -->
+  <polygon points="19,108 109,108 108,100 20,100" fill="#FFFFFF"/>
+  <!-- 2. Yellow Ribbon -->
+  <polygon points="21,98 107,98 106,90 22,90" fill="#FACC15"/>
+  <!-- 3. Red Ribbon -->
+  <polygon points="23,88 105,88 104,80 24,80" fill="#DC2626"/>
+  <!-- 4. Black/Deep Violet Ribbon -->
+  <polygon points="25,78 103,78 102,70 26,70" fill="#18181B"/>
+  <!-- Waistband Gathering -->
+  <rect x="44" y="16" width="40" height="6" rx="2.5" fill="#E2E8F0"/>
+</svg>

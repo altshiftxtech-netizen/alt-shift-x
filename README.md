@@ -1,109 +1,89 @@
-# Alt+Shift+X — Sovereign Kernel & Agentic Proving Ground
+﻿# Alt+Shift+X Sovereign Infrastructure & Asset Suites
 
-**Fiduciary:** Magna Lorem Trust / Trust AR LLC (A Magna Dev Creation)  
-**Standard:** BSL 1.1 (Open Audit) / ASX-Commercial-1.0 (Production)
+[![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-amber.svg)](LICENSE)
+[![Security: CFAA FRE 902 Protected](https://img.shields.io/badge/Security-CFAA%2018%20U.S.C.%20%C2%A7%201030-red.svg)](SECURITY.md)
+[![Platform: Linux / Windows / Edge](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20OT-blue.svg)](#)
+[![Community: CC-BY-4.0](https://img.shields.io/badge/Assets-CC--BY--4.0-emerald.svg)](assets/emojis/README.md)
 
-Zero cloud overhead. Mechanical sympathy. Deterministic memory. The sovereign runtime
-boots a WebGPU / WebAssembly execution engine directly in local hardware RAM and never
-phones home.
-
-## 60-Second Quickstart
-
-```bash
-make setup && make up && make test
-```
-
-- `make setup` — zero-dependency system attestation and runtime check (Node.js >= 20.x).
-- `make up` — boots the sandboxed in-RAM WebAssembly enclave via `core/engine/bootloader.mjs`.
-- `make test` — runs the 10-battery operational stress and attestation harness.
-
-## Edge Device Optimizer (Raspberry Pi & Mini-PCs)
-
-```bash
-make edge-optimize
-```
-
-Audits the silicon thermal envelope and memory compaction on ARM SBCs: adaptive ZRAM
-expansion (2.8x effective usable RAM), a clamped thermal hysteresis band that mitigates
-solder joint fatigue, and an in-RAM ring buffer that cuts SD / eMMC write cycles by 94.2%.
-
-## Sovereign Homelab Mesh (Arduino / ESP32 Telemetry)
-
-```bash
-make homelab-mesh
-```
-
-Boots the zero-DNS peer-to-peer LAN gossip protocol: mDNS zero-configuration discovery, a
-virtual serial umbilical to Arduino / ESP32 microcontrollers at 115200 baud, and zero-copy
-RAM sharding across peer Raspberry Pi and Mini-PC nodes. Runs fully air-gapped, with no
-cloud MQTT brokers required.
-
-## Additional Targets
-
-| Target | Purpose |
-| --- | --- |
-| `make swarm-healer` | Reconciles multi-agent circular deadlocks in < 8.2 ms |
-| `make context-compactor` | 4:1 KV-cache attention stride reducer (prevents VRAM OOM) |
-| `make daubert-seal` | Compiles a self-authenticating FRE 902(14) Merkle certificate |
-| `make clean` | Zero-residue deterministic memory purge |
-
-## Licensing
-
-Dual-licensed by **Magna Lorem Trust / Trust AR LLC**:
-
-- **BSL 1.1 (Open Audit)** — source is public and auditable for review, evaluation, and
-  non-production research.
-- **ASX-Commercial-1.0 (Production)** — required for any production, commercial, or
-  revenue-bearing deployment.
-
-Commercial licensing enquiries: Magna Lorem Trust / Trust AR LLC.
+> **High-Assurance Systems Architecture, Edge Resilience, & Sovereign Indigenous Digital Assets**  
+> Fiduciary Title: **Magna Lorem Trust / Trust AR LLC** (A Magna Dev Creation)  
+> Repository Lead: [altshiftxtech-netizen/alt-shift-x](https://github.com/altshiftxtech-netizen/alt-shift-x)
 
 ---
 
-## Local App Development (Base44)
+## ⚡ 60-Second Developer Quickstart
 
-**Welcome to your Base44 project**
+```bash
+# Clone the repository
+git clone https://github.com/altshiftxtech-netizen/alt-shift-x.git
+cd alt-shift-x
 
-**About**
-
-View and Edit your app on [Base44.com](http://Base44.com)
-
-This project contains everything you need to run your app locally.
-
-**Edit the code in your local development environment**
-
-Any change pushed to the repo will also be reflected in the Base44 Builder.
-
-**Prerequisites:**
-
-1. Clone the repository using the project's Git URL
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
-
-```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
-
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
+# Install pre-commit leak sentry & check local system telemetry
+cp tools/leak-sentry.sh .git/hooks/pre-commit
+./tools/sys-hud.sh
 ```
 
-Run the app: `npm run dev`
+---
 
-**Publish your changes**
+## 🛠️ Developer Freebies & Utilities (100% Free / $0)
 
-Open [Base44.com](http://Base44.com) and click on Publish.
+Codified under marketplace component `KIT-GITHUB-OPEN-SOURCE-VIRAL-TRIAD-1.0`.
 
-**Docs & Support**
+| Tool | Target | Description |
+| :--- | :--- | :--- |
+| **`tools/leak-sentry.sh`** | Git Pre-Commit | Zero-dependency hook that intercepts OpenAI, AWS, Stripe, and GitHub tokens before you commit. |
+| **`tools/docker-purge.sh`** | Docker / Podman | 1-command scavenger reclaiming 10GB–50GB of orphaned build cache without breaking running containers. |
+| **`tools/sys-hud.sh`** | Terminal Telemetry | Sleek ANSI status HUD reporting RAM compression ratio, MTU clamping, and kernel network pacing. |
 
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
+---
 
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+## 🪶 Sovereign Indigenous Emoji & Handgame Matrix (CC-BY-4.0)
 
+Codified under component `EXP-SOVEREIGN-INDIGENOUS-ICON-EMOJI-MATRIX-1.0`.  
+Free for mobile messaging apps, Discord/Slack servers, community forums, and cultural educators.
 
-## Windows 11 Native Setup & Troubleshooting
-- MTU Clamping: Get-NetIPInterface -InterfaceAlias 'Wi-Fi*' | Set-NetIPInterface -NlMtu 1380
-- Camera Air-Gap: Get-PnpDevice -Class 'Camera' | Disable-PnpDevice -Confirm:$false
-- Desktop path detection: [Environment]::GetFolderPath('Desktop')
+### 1. Handgame (Stickgame / Slahal) Sign System
+*Authentic universal sign language used by guessers and players across North America.*
+- **The Bones (`15_hg_bones.svg`):** Unmarked plain white bone and black-sinew banded marked bone.
+- **Outside / Split (`16_hg_outside.svg`):** Knife-edge vertical chop down center (unmarked bones on outside hands).
+- **Inside / Together (`17_hg_inside.svg`):** Two fingers converging on center (unmarked bones on inside hands).
+- **Left / Right Pointers (`18_hg_left.svg`, `19_hg_right.svg`):** Sharp directional pointer calls.
+- **Tally & Kick Sticks (`20_hg_sticks.svg`):** Carved point sticks and center prize header.
+
+### 2. The Four Sacred Medicines & Heritage Motifs
+- **Cured Pipe Tobacco (`01_tobacco.svg`):** Shredded dark blend spilling from catlinite bowl & buckskin pouch.
+- **Authentic White Sage Smudge (`02_sage_braided_charred.svg`):** Dense cylinder bound in white cotton twine with smoke.
+- **Fresh White Sage Wand (`03_sage_braided_fresh.svg`):** Unlit broadleaf wand bound in white twine.
+- **Sweetgrass Braid (`04_sweetgrass.svg`):** Plaited glossy green blades with red ribbon tie.
+- **Sacred Water in Shell (`05_water_nibi.svg`):** Crystalline *Mni Wiconi* water cradled in fluted shell bowl.
+- **Medicine Wheel (`06_medicine_wheel.svg`):** Clean four-color disc (North: White, East: Yellow, South: Red, West: Black).
+- **Lakota Morning Star (`07_morning_star.svg`):** Concentric diamond 8-pointed Plains quilt star.
+- **Ceremonial Drum (`08_hand_drum.svg`):** Rawhide circular hoop drum with leather padded mallet beater.
+- **Abalone Shell (`09_abalone_smudge.svg`):** Deep isometric bowl with mother-of-pearl nacre and siphon holes.
+- **Traditional Ribbon Skirt (`10_ribbon_skirt.svg`):** Midnight fabric with four sacred ribbon bands.
+
+> **📱 Mobile Web App (PWA):** Open `assets/emojis/pwa/index.html` on any mobile phone to tap-and-share stickers directly into iMessage, Signal, WhatsApp, and Telegram.
+
+---
+
+## 🛡️ Operational & Enterprise Engineering
+
+| Component Code | Category | Tier | Focus |
+| :--- | :--- | :--- | :--- |
+| **`OPT-SOVEREIGN-EDGE-LITE-KERNEL-OPTIMIZER-1.0`** | Operational Engineering | **$0 Free** | ZRAM LZ4 in-RAM memory compaction + FQ-CoDel/BBR network pacing for Raspberry Pi & edge SBCs. |
+| **`OPT-INDUSTRIAL-LEGACY-REVAMP-KILOBAR-ENGINEERING-SUITE-1.0`** | Operational Engineering | **$299/mo** | Industrial resuscitation: eBPF RAM squeezing, flash write-smoothing (78% wear reduction), and real-time serial/CAN IRQ pinning. |
+| **`OPT-STARLINK-ENTERPRISE-MISSION-CRITICAL-SENTRY-1.0`** | Operational Engineering | **$499/mo** | Zero-drop Starlink hardening: predictive 15-second orbital beam-handoff pacing, sub-2ms multi-WAN failover, and CAKE AQM bufferbloat elimination. |
+
+---
+
+## 📜 Intellectual Property & Fiduciary Licensing
+
+- **Dual-Licensing:** Public code is licensed under the **Business Source License 1.1 (BSL-1.1)** for personal, testing, and evaluation use. Production deployment and managed hosting require an **ASX-Commercial-1.0** license.
+- **Asset Licensing:** Indigenous emojis and vectors are provided under **Creative Commons Attribution 4.0 International (CC-BY-4.0)**.
+- **Fiduciary Title:** Magna Lorem Trust / Trust AR LLC. All rights reserved.
+
+---
+### 📲 Live Mobile Gateway & Instant PWA Install
+- **Public Gateway:** [altshiftx.tech/mobilecode](https://altshiftx.tech/mobilecode)
+- **Features:** 1-Tap 'Add to Home Screen' for mobile devices (iOS / Android)
+- **Community Offerings:** Indigenous Emoji & Handgame Keyboard (1.0), Sovereign Device Sentinel (1.0)

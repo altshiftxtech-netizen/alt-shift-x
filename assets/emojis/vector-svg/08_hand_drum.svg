@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Wooden Drum Hoop Rim -->
+  <circle cx="58" cy="58" r="48" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+  <!-- Rawhide Head (Taut Natural Grain) -->
+  <circle cx="58" cy="58" r="43" fill="#E8D2A2"/>
+  <!-- Subtle Rawhide Skin Texture Ring -->
+  <circle cx="58" cy="58" r="30" fill="none" stroke="#D4BC82" stroke-width="3" stroke-dasharray="6,4" opacity="0.6"/>
+  <!-- Genuine Drumstick (Carved Wood Handle + Leather Padded Beater Head) -->
+  <!-- Handle -->
+  <line x1="20" y1="120" x2="98" y2="42" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+  <!-- Leather Mallet Head (Angled) -->
+  <ellipse cx="98" cy="42" rx="13" ry="9" transform="rotate(-45 98 42)" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2"/>
+  <!-- Sinew Tie Cord around Mallet -->
+  <line x1="88" y1="52" x2="94" y2="46" stroke="#FEF08A" stroke-width="2"/>
+</svg>

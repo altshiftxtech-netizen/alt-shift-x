@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bladeLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#809765"/>
+      <stop offset="50%" stop-color="#556B2F"/>
+      <stop offset="100%" stop-color="#3B4D1E"/>
+    </linearGradient>
+    <linearGradient id="bladeRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92AA72"/>
+      <stop offset="50%" stop-color="#5F7735"/>
+      <stop offset="100%" stop-color="#2D3B17"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M54 10 C48 18, 46 26, 62 34 C68 28, 66 18, 54 10 Z" fill="url(#bladeLeft)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M52 14 Q52 24 60 30 M55 12 Q56 22 63 26" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M74 18 C80 26, 78 36, 60 42 C56 34, 60 26, 74 18 Z" fill="url(#bladeRight)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M74 22 Q72 32 63 38 M71 20 Q68 28 61 34" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+  </g>
+  <g>
+    <path d="M52 30 C44 40, 44 48, 62 56 C68 50, 66 40, 52 30 Z" fill="url(#bladeLeft)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M50 34 Q50 44 60 52 M53 32 Q54 42 63 48" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M74 40 C82 48, 80 58, 60 64 C56 56, 60 48, 74 40 Z" fill="url(#bladeRight)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M74 44 Q72 54 63 60 M71 42 Q68 50 61 56" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+  </g>
+  <g>
+    <path d="M52 52 C44 62, 44 70, 62 78 C68 72, 66 62, 52 52 Z" fill="url(#bladeLeft)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M50 56 Q50 66 60 74 M53 54 Q54 64 63 70" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M74 62 C82 70, 80 80, 60 86 C56 78, 60 70, 74 62 Z" fill="url(#bladeRight)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M74 66 Q72 76 63 82 M71 64 Q68 72 61 78" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+  </g>
+  <g>
+    <path d="M54 74 C46 84, 46 90, 62 98 C68 92, 66 84, 54 74 Z" fill="url(#bladeLeft)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M52 78 Q52 86 60 94" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M72 82 C78 90, 76 98, 60 104 C56 96, 60 90, 72 82 Z" fill="url(#bladeRight)" stroke="#283618" stroke-width="1.2"/>
+    <path d="M72 86 Q70 94 62 100" stroke="#A3B888" stroke-width="1" fill="none" opacity="0.6"/>
+  </g>
+  <rect x="52" y="103" width="24" height="6" rx="2" fill="#DC2626" stroke="#991B1B" stroke-width="1"/>
+  <path d="M56 109 Q50 120 46 124 M60 109 Q60 122 58 126 M64 109 Q65 124 66 127 M68 109 Q74 121 78 124" stroke="#606C38" stroke-width="2" stroke-linecap="round"/>
+</svg>

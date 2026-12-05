@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Indigenous Emoji Keyboard</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #0B1120; color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; display: flex; flex-direction: column; min-height: 100vh; }
+    header { text-align: center; margin-bottom: 16px; }
+    h1 { font-size: 20px; color: #F59E0B; margin: 0 0 4px 0; }
+    p.lead { font-size: 13px; color: #94A3B8; margin: 0; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #F59E0B; color: #000; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 999; }
+    .section-title { font-size: 14px; font-weight: 700; color: #38BDF8; margin: 16px 0 10px 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .item { background: #1E293B; border: 1px solid #334155; border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s ease, border-color 0.1s ease; }
+    .item:active { transform: scale(0.92); border-color: #F59E0B; background: #0F172A; }
+    .item img { width: 56px; height: 56px; margin-bottom: 6px; }
+    .item-label { font-size: 10px; color: #CBD5E1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90%; }
+    footer { text-align: center; font-size: 11px; color: #64748B; margin-top: auto; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tribal Emojis & Handgame</h1>
+    <p class="lead">Tap any symbol to copy image or share to chats</p>
+  </header>
+
+  <div class="toast" id="toast">Copied to Clipboard!</div>
+
+  <div class="section-title">🎯 Handgame / Slahal Sign System</div>
+  <div class="grid" id="grid-handgame"></div>
+
+  <div class="section-title">🌿 Sacred Medicines & Heritage</div>
+  <div class="grid" id="grid-medicines"></div>
+
+  <footer>
+    Magna Lorem Trust • Free CC-BY-4.0 Community Edition
+  </footer>
+
+  <script>
+    const handgame = [
+      { name: "Bones", file: "15_hg_bones.svg" },
+      { name: "Outside", file: "16_hg_outside.svg" },
+      { name: "Inside", file: "17_hg_inside.svg" },
+      { name: "Left Point", file: "18_hg_left.svg" },
+      { name: "Right Point", file: "19_hg_right.svg" },
+      { name: "Sticks", file: "20_hg_sticks.svg" }
+    ];
+
+    const medicines = [
+      { name: "Tobacco", file: "01_tobacco.svg" },
+      { name: "Sage Smudge", file: "02_sage_braided_charred.svg" },
+      { name: "Fresh Sage", file: "03_sage_braided_fresh.svg" },
+      { name: "Sweetgrass", file: "04_sweetgrass.svg" },
+      { name: "Water", file: "05_water_nibi.svg" },
+      { name: "Med Wheel", file: "06_medicine_wheel.svg" },
+      { name: "Morning Star", file: "07_morning_star.svg" },
+      { name: "Hoop Drum", file: "08_hand_drum.svg" },
+      { name: "Abalone", file: "09_abalone_smudge.svg" },
+      { name: "Ribbon Skirt", file: "10_ribbon_skirt.svg" },
+      { name: "Sacred Fire", file: "11_sacred_fire.svg" },
+      { name: "Feather", file: "12_eagle_feather.svg" },
+      { name: "Canoe", file: "13_birchbark_canoe.svg" },
+      { name: "Cradleboard", file: "14_cradleboard.svg" }
+    ];
+
+    function renderGrid(items, elementId) {
+      const container = document.getElementById(elementId);
+      items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<img src="../vector-svg/${item.file}" alt="${item.name}"><div class="item-label">${item.name}</div>`;
+        div.onclick = async () => {
+          showToast(`Selected: ${item.name}`);
+          // Native share API or copy link fallback
+          if (navigator.share) {
+            try {
+              const res = await fetch(`../vector-svg/${item.file}`);
+              const blob = await res.blob();
+              const file = new File([blob], item.file, { type: "image/svg+xml" });
+              await navigator.share({ files: [file], title: item.name });
+              return;
+            } catch(e) {}
+          }
+          navigator.clipboard.writeText(`../vector-svg/${item.file}`);
+          showToast(`Copied ${item.name} path!`);
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.opacity = '0'; }, 1800);
+    }
+
+    renderGrid(handgame, 'grid-handgame');
+    renderGrid(medicines, 'grid-medicines');
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Feather Vane (White Base) -->
+  <path d="M28 102 C35 70, 60 28, 98 16 C92 48, 70 88, 42 106 Z" fill="#F8FAFC"/>
+  <!-- Obsidian Black Feather Tip -->
+  <path d="M72 44 C82 32, 92 22, 98 16 C92 48, 86 58, 76 66 Z" fill="#18181B"/>
+  <!-- Rachis Shaft -->
+  <path d="M22 114 Q58 66 98 16" stroke="#F59E0B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Red Wool Binding -->
+  <rect x="22" y="104" width="14" height="12" rx="3" transform="rotate(42 28 110)" fill="#DC2626"/>
+  <!-- Sacred Turquoise Bead -->
+  <circle cx="28" cy="118" r="4.5" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+</svg>

@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Ceremonial River Rock Ring (Four Directions Protection) -->
+  <g fill="#6B7280" stroke="#374151" stroke-width="1.5">
+    <ellipse cx="24" cy="98" rx="10" ry="7"/>
+    <ellipse cx="44" cy="106" rx="11" ry="8"/>
+    <ellipse cx="64" cy="108" rx="12" ry="8"/>
+    <ellipse cx="84" cy="106" rx="11" ry="8"/>
+    <ellipse cx="104" cy="98" rx="10" ry="7"/>
+    <ellipse cx="94" cy="90" rx="9" ry="6"/>
+    <ellipse cx="34" cy="90" rx="9" ry="6"/>
+  </g>
+  <!-- Four Crossed Cedar Logs -->
+  <line x1="26" y1="102" x2="102" y2="88" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
+  <line x1="26" y1="88" x2="102" y2="102" stroke="#451A03" stroke-width="6" stroke-linecap="round"/>
+  <!-- Glowing Embers at Hearth -->
+  <ellipse cx="64" cy="96" rx="20" ry="8" fill="#B91C1C"/>
+  <circle cx="60" cy="95" r="3" fill="#F97316"/>
+  <circle cx="68" cy="96" r="2.5" fill="#FDE047"/>
+  <!-- Sacred Upward Fire Tongues -->
+  <!-- Outer Sacred Vermilion Flame -->
+  <path d="M64 16 C80 44, 98 64, 88 88 C78 102, 50 102, 40 88 C30 64, 48 44, 64 16 Z" fill="#EA580C"/>
+  <!-- Core Sun-Yellow Flame -->
+  <path d="M64 42 C72 60, 82 72, 76 86 C70 94, 58 94, 52 86 C46 72, 56 60, 64 42 Z" fill="#FACC15"/>
+  <!-- Sacred Sparks / Embers Rising into the Night -->
+  <circle cx="64" cy="12" r="2" fill="#FDE047"/>
+  <circle cx="78" cy="24" r="1.5" fill="#F97316"/>
+  <circle cx="50" cy="28" r="1.5" fill="#F97316"/>
+</svg>

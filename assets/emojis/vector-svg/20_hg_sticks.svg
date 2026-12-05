@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Set of Carved Wood Handgame Tally / Counting Sticks -->
+  <!-- Stick 1 (Left Tilt) -->
+  <rect x="28" y="16" width="10" height="96" rx="4" transform="rotate(-18 33 64)" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+  <rect x="28" y="44" width="10" height="14" transform="rotate(-18 33 64)" fill="#DC2626"/>
+
+  <!-- Stick 2 (Kick Stick - Center Header, Taller, Painted bands) -->
+  <rect x="58" y="10" width="12" height="108" rx="5" fill="#FDE047" stroke="#78350F" stroke-width="2.5"/>
+  <rect x="58" y="32" width="12" height="16" fill="#DC2626"/>
+  <rect x="58" y="52" width="12" height="16" fill="#18181B"/>
+  <rect x="58" y="72" width="12" height="16" fill="#0284C7"/>
+
+  <!-- Stick 3 (Right Tilt) -->
+  <rect x="90" y="16" width="10" height="96" rx="4" transform="rotate(18 95 64)" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+  <rect x="90" y="44" width="10" height="14" transform="rotate(18 95 64)" fill="#DC2626"/>
+</svg>

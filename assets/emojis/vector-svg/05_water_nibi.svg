@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="shellOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="waterPool" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <!-- Shell Bowl Exterior Silhouette -->
+  <path d="M16 68 C16 102, 112 102, 112 68 C112 48, 16 48, 16 68 Z" fill="url(#shellOuter)" stroke="#475569" stroke-width="3"/>
+  <!-- Natural Shell Fluted Ridges at Base -->
+  <path d="M36 86 Q64 102 92 86 M48 92 Q64 104 80 92" stroke="#64748B" stroke-width="2" fill="none"/>
+  <!-- Pure Water Pool Inside Bowl -->
+  <ellipse cx="64" cy="66" rx="42" ry="18" fill="url(#waterPool)"/>
+  <!-- Concentric Ripples -->
+  <ellipse cx="64" cy="66" rx="26" ry="10" fill="none" stroke="#BAE6FD" stroke-width="2.5"/>
+  <ellipse cx="64" cy="66" rx="12" ry="5" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Single Sacred Water Drop Hovering / Dropping into Pool -->
+  <path d="M64 24 C64 24, 52 40, 52 48 C52 54, 57 58, 64 58 C71 58, 76 54, 76 48 C76 40, 64 24, 64 24 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
+  <circle cx="61" cy="46" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+</svg>

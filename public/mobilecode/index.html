@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Alt+Shift+X • Mobile Code & PWA Portal</title>
+  <meta name="theme-color" content="#070B14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root {
+      --bg: #070B14;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(56, 189, 248, 0.2);
+      --accent-amber: #F59E0B;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #10B981;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      margin: 0;
+      padding: 24px 16px 40px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ANIMATED MARKETPLACE BACKGROUND */
+    .bg-grid {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(50px);
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes pulseGlow {
+      0% { transform: translateX(-50%) scale(0.9); opacity: 0.7; }
+      100% { transform: translateX(-50%) scale(1.15); opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-top: 8px;
+    }
+    .logo-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.5px;
+    }
+    p.subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* SQUIRCLE CARD */
+    .squircle-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .app-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .badge-free {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .quick-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .expect-box {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.4;
+    }
+    .expect-box strong {
+      color: var(--accent-cyan);
+    }
+
+    /* SQUIRCLE BUTTONS */
+    .squircle-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 18px; /* Classic Squircle Curve */
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .squircle-btn:active {
+      transform: scale(0.97);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #070B14;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      color: #070B14;
+    }
+
+    /* BOTTOM MODAL FOR DIRECT INSTRUCTIONS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .modal-sheet {
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 20px;
+      color: #FFFFFF;
+      animation: slideUp 0.25s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--accent-amber); }
+    .modal-step { font-size: 13px; color: #CBD5E1; line-height: 1.5; margin-bottom: 8px; }
+    .btn-close {
+      margin-top: 16px;
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      width: 100%;
+      padding: 12px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 36px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <header>
+      <span class="logo-badge">Alt+Shift+X Sovereign</span>
+      <h1>Mobile Code Gateway</h1>
+      <p class="subtitle">Direct-to-Device PWAs • Zero Cloud Dependencies</p>
+    </header>
+
+    <!-- CARD 1: INDIGENOUS STICKER KEYBOARD -->
+    <div class="squircle-card">
+      <div class="card-top">
+        <div class="app-title">🪶 Indigenous Emoji Matrix</div>
+        <span class="badge-pill badge-free">FREE ($0)</span>
+      </div>
+      <div class="quick-desc">
+        Authentic Sacred Medicines (Tobacco, Sage, Sweetgrass, Water, Council Fire), 8-pointed Lakota Morning Star, and complete Stickgame / Bone Game hand-sign signals.
+      </div>
+      <div class="expect-box">
+        <strong>What to expect:</strong> Instant mobile keyboard interface. Tap any icon to copy directly into your clipboard or share to iMessage, WhatsApp, Signal, or Telegram with zero compression.
+      </div>
+      <button class="squircle-btn btn-gold" onclick="launchApp('keyboard')">
+        📲 Add to Home Screen
+      </button>
+    </div>
+
+    <!-- CARD 2: FREE SOVEREIGN DEVICE SENTINEL -->
+    <div class="squircle-card">
+      <div class="card-top">
+        <div class="app-title">🛡️ Sovereign Device Sentinel</div>
+        <span class="badge-pill badge-free">FREE ($0)</span>
+      </div>
+      <div class="quick-desc">
+        Human-error protection shield. Auto-locks unattended idle screens in 3 minutes, sanitizes copied passwords after 45 seconds, and blocks coffee shop Wi-Fi sniffing.
+      </div>
+      <div class="expect-box">
+        <strong>What to expect:</strong> Native background shield that protects laptops and phones from human lapses while extending CPU silicon and battery health by 2–3 years.
+      </div>
+      <a href="https://github.com/altshiftxtech-netizen/alt-shift-x" class="squircle-btn btn-cyan" target="_blank">
+        ⚡ Get Free Shield (GitHub)
+      </a>
+    </div>
+
+    <footer>
+      Magna Lorem Trust / Trust AR LLC (A Magna Dev Creation)<br>
+      Independent Infrastructure • No Central Logging
+    </footer>
+  </div>
+
+  <!-- PWA INSTALL MODAL -->
+  <div id="installModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-title">Install to Home Screen</div>
+      <div class="modal-step">1. Tap your browser's <strong>Share</strong> button (Safari on iOS) or <strong>Three Dots</strong> (Chrome on Android).</div>
+      <div class="modal-step">2. Scroll down and select <strong>"Add to Home Screen"</strong>.</div>
+      <div class="modal-step">3. Launch directly from your home screen for instant, offline access.</div>
+      <button class="btn-close" onclick="closeModal()">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function launchApp(type) {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choice) => {
+          deferredPrompt = null;
+        });
+      } else {
+        document.getElementById('installModal').style.display = 'flex';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('installModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

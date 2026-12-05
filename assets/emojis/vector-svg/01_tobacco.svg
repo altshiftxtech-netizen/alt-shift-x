@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="pipestone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#7F1D1D"/>
+    </linearGradient>
+    <linearGradient id="pouch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <!-- Buckskin Tobacco Pouch -->
+  <path d="M22 65 C22 45, 68 45, 68 65 C68 95, 22 95, 22 65 Z" fill="url(#pouch)"/>
+  <ellipse cx="45" cy="52" rx="20" ry="7" fill="#78350F"/>
+  <!-- Red Pipestone (Catlinite) Pipe Bowl -->
+  <path d="M72 40 L96 40 L92 90 L76 90 Z" fill="url(#pipestone)" stroke="#450A0A" stroke-width="2"/>
+  <ellipse cx="84" cy="40" rx="12" ry="6" fill="#450A0A"/>
+  <!-- Pipe Stem Socket -->
+  <rect x="88" y="74" width="28" height="8" rx="3" fill="#B45309" stroke="#78350F" stroke-width="1.5"/>
+  <!-- Rich Shredded Dark Brown Pipe Tobacco (Spilling & Heaped) -->
+  <g fill="#451A03" stroke="#271005" stroke-width="1">
+    <ellipse cx="84" cy="38" rx="10" ry="5"/>
+    <ellipse cx="45" cy="50" rx="16" ry="5"/>
+    <!-- Loose Cured Shreds -->
+    <path d="M78 35 Q82 30 86 35 M82 32 Q88 28 92 33 M76 38 Q72 32 75 28" stroke="#582F0E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M38 48 Q44 42 50 47 M46 44 Q52 40 56 45 M34 52 Q30 46 35 42" stroke="#582F0E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Cured Golden-Brown Flakes -->
+    <circle cx="81" cy="36" r="2" fill="#92400E"/>
+    <circle cx="87" cy="37" r="1.5" fill="#B45309"/>
+    <circle cx="44" cy="48" r="2" fill="#92400E"/>
+    <circle cx="52" cy="49" r="1.5" fill="#B45309"/>
+  </g>
+</svg>

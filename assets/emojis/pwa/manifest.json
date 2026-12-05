@@ -1,0 +1,15 @@
+﻿{
+  "name": "Indigenous Emoji & Sticker Keyboard",
+  "short_name": "TribalEmojis",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "../vector-svg/07_morning_star.svg",
+      "sizes": "128x128 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
