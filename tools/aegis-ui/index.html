@@ -991,52 +991,50 @@
 
   
     <!-- PAGE 5: DEDICATED FULL-SCREEN SYSTEM MAINTENANCE BOT VIEW -->
-    <div class="page-view" id="page-sysbot">
-      <div class="fullpage-container" style="display:flex; flex-direction:column; height:calc(100vh - 120px);">
+    <div class="page-view" id="page-sysbot" style="flex:1; display:none; flex-direction:column; min-height:0; overflow:hidden;">
+      <div style="flex:1; display:flex; flex-direction:column; min-height:0; padding:8px 12px; gap:8px;">
         
-        <div class="page-title-bar">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="page-title" style="color:#c084fc;">🔒 [ADMIN ONLY] SYSTEM &amp; INFRASTRUCTURE MAINTENANCE BOT</span>
-            <span style="background:rgba(52,211,153,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:2px 8px; border-radius:12px;">DAEMON ONLINE (PID: 8812)</span>
+        <!-- Header Ribbon -->
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); border:1px solid rgba(192,132,252,0.3); border-radius:6px; padding:6px 12px; flex-shrink:0;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-family:var(--font-mono); font-weight:800; font-size:12px; color:#c084fc;">🔒 [ADMIN ONLY] SYSTEM &amp; INFRASTRUCTURE MAINTENANCE BOT</span>
+            <span style="background:rgba(52,211,153,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:10px;">DAEMON ONLINE (PID: 8812)</span>
           </div>
           <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
         </div>
 
-        <!-- System Node Banner -->
-        <div style="background:rgba(15,5,25,0.8); border:1px solid rgba(192,132,252,0.3); border-radius:6px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
-          <div style="font-size:10.5px; line-height:1.4;">
-            <span style="color:var(--text-dim);">Crown Socket:</span> <strong style="color:var(--cyan); font-family:var(--font-mono);">127.0.0.1:8000</strong> &bull; 
-            <span style="color:var(--text-dim); margin-left:8px;">Model:</span> <strong style="color:var(--text-bright);">Qwen 2.5 72B (Temp 0.05)</strong> &bull; 
-            <span style="color:var(--text-dim); margin-left:8px;">Transmittal Recipient:</span> <strong style="color:var(--mint-bright); font-family:var(--font-mono);">mgnaapp304@gmail.com</strong>
+        <!-- System Node Banner + Quick Execution Chips -->
+        <div style="background:rgba(15,5,25,0.9); border:1px solid rgba(192,132,252,0.25); border-radius:6px; padding:6px 12px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+          <div style="font-size:10px; font-family:var(--font-mono); color:var(--text-dim);">
+            Socket: <strong style="color:var(--cyan);">127.0.0.1:8000</strong> &bull; Model: <strong style="color:#fff;">Qwen 2.5 72B (Temp 0.05)</strong> &bull; Recipient: <strong style="color:var(--mint-bright);">mgnaapp304@gmail.com</strong>
           </div>
-          <!-- Quick Execution Chips -->
-          <div style="display:flex; gap:6px;">
-            <button onclick="executeQuickCmd('status')" style="background:rgba(192,132,252,0.12); border:1px solid #c084fc; color:#c084fc; font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 9px; border-radius:4px; cursor:pointer;">⚡ Status</button>
-            <button onclick="executeQuickCmd('check drift')" style="background:rgba(56,189,248,0.12); border:1px solid var(--cyan); color:var(--cyan); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 9px; border-radius:4px; cursor:pointer;">🛡️ Check Drift</button>
-            <button onclick="executeQuickCmd('check sync')" style="background:rgba(52,211,153,0.12); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 9px; border-radius:4px; cursor:pointer;">🔗 Check Sync</button>
-            <button onclick="executeQuickCmd('test receipt')" style="background:rgba(245,158,11,0.12); border:1px solid var(--amber); color:var(--amber); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 9px; border-radius:4px; cursor:pointer;">📧 Test Receipt</button>
-            <button onclick="executeQuickCmd('flush ram')" style="background:rgba(239,68,68,0.12); border:1px solid var(--red); color:var(--red); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 9px; border-radius:4px; cursor:pointer;">🧹 Flush RAM</button>
+          <div style="display:flex; gap:5px;">
+            <button onclick="executeQuickCmd('status')" style="background:rgba(192,132,252,0.15); border:1px solid #c084fc; color:#c084fc; font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:3px; cursor:pointer;">⚡ Status</button>
+            <button onclick="executeQuickCmd('check drift')" style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:3px; cursor:pointer;">🛡️ Check Drift</button>
+            <button onclick="executeQuickCmd('check sync')" style="background:rgba(52,211,153,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:3px; cursor:pointer;">🔗 Check Sync</button>
+            <button onclick="executeQuickCmd('test receipt')" style="background:rgba(245,158,11,0.15); border:1px solid var(--amber); color:var(--amber); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:3px; cursor:pointer;">📧 Test Receipt</button>
+            <button onclick="executeQuickCmd('flush ram')" style="background:rgba(239,68,68,0.15); border:1px solid var(--red); color:var(--red); font-family:var(--font-mono); font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:3px; cursor:pointer;">🧹 Flush RAM</button>
           </div>
         </div>
 
-        <!-- Clean, Expansive Terminal Feed -->
+        <!-- Expansive Chat Feed (Scrollable Middle Section) -->
         <div style="flex:1; min-height:0; background:#010403; border:1px solid rgba(192,132,252,0.3); border-radius:6px; display:flex; flex-direction:column; overflow:hidden;">
-          <div class="chat-messages" id="dedicated-sysbot-messages" style="flex:1; min-height:0; padding:12px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; font-size:11px;">
-            <div class="chat-msg" style="border-left:3px solid #c084fc; background:rgba(168,85,247,0.08); padding:10px 14px;">
+          <div class="chat-messages" id="dedicated-sysbot-messages" style="flex:1; min-height:0; padding:10px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; font-size:11px;">
+            <div class="chat-msg" style="border-left:3px solid #c084fc; background:rgba(168,85,247,0.08); padding:8px 12px;">
               <strong style="color:#c084fc; font-family:var(--font-mono);">SYSTEM DAEMON:</strong> Dedicated Maintenance Terminal ready. Connected to Crown node <code>127.0.0.1:8000</code>.<br>
-              <div style="color:var(--text-dim); font-size:10px; margin-top:4px;">
+              <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
                 • Registered Operator: <strong>Casey Brown (USAF Veteran Managing Member)</strong><br>
                 • Transmittal Receipt Conduit: <strong style="color:var(--mint-bright);">mgnaapp304@gmail.com</strong><br>
                 • Anti-Drift Logit Clamping: <strong>ACTIVE (0.004% Measured)</strong>
               </div>
-              <div style="margin-top:6px; color:var(--text-bright); font-size:10.5px;">Click any quick chip above or type directives below to inspect or maintain system shims.</div>
+              <div style="margin-top:4px; color:var(--text-bright); font-size:10px;">Click any quick chip above or type directives below to inspect or maintain system shims.</div>
             </div>
           </div>
 
-          <!-- Command Input Bar -->
-          <div class="chat-input-bar" style="border-top:1px solid rgba(192,132,252,0.3); background:rgba(12,4,20,0.98); padding:8px 12px; display:flex; gap:8px;">
-            <input type="text" id="dedicated-sysbot-input" class="chat-input" placeholder="Enter maintenance directive (e.g. status, check drift, check sync, test receipt, flush ram)..." onkeydown="if(event.key==='Enter') sendDedicatedSysBotChat()" style="border-color:rgba(192,132,252,0.4);">
-            <button class="btn-send" onclick="sendDedicatedSysBotChat()" style="border-color:#c084fc; color:#c084fc; background:rgba(192,132,252,0.18); font-weight:800; padding:6px 18px;">EXECUTE</button>
+          <!-- Prompt Command Bar (Docked at Bottom of Chat Viewport) -->
+          <div style="border-top:1px solid rgba(192,132,252,0.35); background:rgba(12,4,20,0.98); padding:8px 10px; display:flex; gap:8px; flex-shrink:0;">
+            <input type="text" id="dedicated-sysbot-input" class="chat-input" placeholder="Enter maintenance directive (e.g. status, check drift, check sync, test receipt, flush ram)..." onkeydown="if(event.key==='Enter') sendDedicatedSysBotChat()" style="flex:1; border-color:rgba(192,132,252,0.5); background:rgba(0,0,0,0.8); color:#fff; padding:7px 10px; font-size:11px;">
+            <button class="btn-send" onclick="sendDedicatedSysBotChat()" style="border-color:#c084fc; color:#c084fc; background:rgba(192,132,252,0.2); font-weight:800; font-family:var(--font-mono); padding:6px 20px; font-size:10.5px; cursor:pointer;">EXECUTE</button>
           </div>
         </div>
 
