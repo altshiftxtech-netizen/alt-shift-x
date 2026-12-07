@@ -1124,72 +1124,8 @@
       appendMsg('AEGIS BOT', `🎯 <strong>NEW INVESTIGATION ADVANCED:</strong> File <code>${target.file}</code> (${target.code}) locked into Desk ${activeDesk} workspace. All 5 gates synchronized.`);
     }
 
-    // STEP 1 IN LIFECYCLE: SEAL DOSSIER -> ROUTES TO CENTRAL DISPATCH
-    function sealDossierAndRouteToDispatch() {
-      // Check if already in queue or archive
-      if (dispatchQueue.some(d => d.code === currentTarget.code) || vaultArchive.some(v => v.code === currentTarget.code)) {
-        appendMsg('AEGIS BOT', `⚠️ File <strong>${currentTarget.file}</strong> (${currentTarget.code}) is already sealed/queued. Loading next target.`);
-        nextTarget();
-        return;
-      }
+    
 
-      const sealedEntry = {
-        code: currentTarget.code,
-        file: currentTarget.file,
-        target: currentTarget.target,
-        escrow: currentTarget.escrow,
-        dest: currentTarget.dest,
-        hash: currentTarget.hash,
-        sealedAt: new Date().toISOString(),
-        status: 'QUEUED_FOR_DISPATCH'
-      };
-
-      dispatchQueue.push(sealedEntry);
-      updateBadges();
-
-      appendMsg('AEGIS BOT', `🔒 <strong>DOSSIER SEALED UNDER FRE 902(14).</strong> Root stamped: <code>${currentTarget.hash.substring(0, 16)}...</code>. Routing file directly to <strong>Central Dispatch</strong> for delivery.`);
-      switchPage('dispatch');
-    }
-
-    // STEP 2 IN LIFECYCLE: RENDER CENTRAL DISPATCH QUEUE
-    function renderDispatchQueue() {
-      const container = document.getElementById('dispatch-queue-list');
-      const ind = document.getElementById('dispatch-queue-indicator');
-      ind.innerText = `${dispatchQueue.length} DOSSIER(S) READY FOR STATUTORY DELIVERY`;
-
-      if (dispatchQueue.length === 0) {
-        container.innerHTML = `
-          <div style="padding:16px; text-align:center; color:var(--text-dim); font-size:11px;">
-            Zero pending files in dispatch queue. All sealed dossiers have been transmitted to federal agency desks.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = dispatchQueue.map(d => `
-        <div style="padding:12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span style="background:rgba(245,158,11,0.18); border:1px solid var(--amber); color:var(--amber); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:3px;">P1 CRITICAL</span>
-              <span style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:11.5px;">${d.file}</span>
-              <span style="color:var(--text-dim); font-family:var(--font-mono); font-size:10px;">(${d.code})</span>
-              <span style="color:#fff; font-weight:700; font-size:11px; margin-left:4px;">${d.target}</span>
-            </div>
-            <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
-              Seizure Target: <strong style="color:var(--cyan);">${d.escrow}</strong> &bull; Agency Desk: ${d.dest}
-            </div>
-            <div style="color:var(--mint); font-family:var(--font-mono); font-size:9px; margin-top:2px;">
-              FRE 902(14) Merkle Root: ${d.hash}
-            </div>
-          </div>
-          <button onclick="executeStatutoryDelivery('${d.code}')" style="background:linear-gradient(180deg, #10b981, #059669); border:1px solid var(--mint-bright); color:#fff; font-family:var(--font-mono); font-weight:800; font-size:10.5px; padding:7px 16px; border-radius:4px; cursor:pointer; box-shadow:0 0 10px rgba(16,185,129,0.3);">
-            🚀 TRANSMIT TO AGENCY NOW
-          </button>
-        </div>
-      `).join('');
-    }
-
-    // STEP 3 IN LIFECYCLE: EXECUTE DELIVERY & MOVE TO ARCHIVE VAULT
     function executeStatutoryDelivery(sawCode) {
       const idx = dispatchQueue.findIndex(d => d.code === sawCode);
       if (idx === -1) return;
@@ -1399,3 +1335,4 @@
   </script>
 </body>
 </html>
+
