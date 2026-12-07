@@ -34,13 +34,12 @@
       flex-direction: column;
     }
 
-    /* Tactical Stealth Scrollbars */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.25); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.5); }
 
-    /* Top Crown Header Ribbon */
+    /* Top Ribbon */
     .app-header {
       background: var(--surface);
       border-bottom: 1px solid var(--card-border);
@@ -53,7 +52,6 @@
     }
     .header-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     
-    /* Authentic Tactical Brand Logo */
     .brand-logo-container {
       display: flex;
       align-items: center;
@@ -141,7 +139,7 @@
     .btn-admin { border-color: #a855f7; color: #c084fc; background: rgba(168, 85, 247, 0.08); }
     .btn-archive { border-color: var(--cyan); color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
 
-    /* Desk Selector Strip */
+    /* Desks */
     .desk-bar {
       background: #020703;
       border-bottom: 1px solid var(--card-border);
@@ -171,7 +169,7 @@
       font-weight: 800;
     }
 
-    /* Operational Step Gates (1 to 5) */
+    /* Verification Gates */
     .step-bar {
       background: var(--void);
       border-bottom: 1px solid rgba(52, 211, 153, 0.15);
@@ -210,7 +208,7 @@
       white-space: nowrap;
     }
 
-    /* Assistant Banner & Prompt Chips */
+    /* Assistant Banner */
     .assistant-banner {
       background: rgba(3, 15, 8, 0.9);
       border-bottom: 1px solid var(--card-border);
@@ -239,7 +237,26 @@
       border-color: var(--cyan);
     }
 
-    /* PAGE CONTAINER (Allows swapping between Workspace, Dispatch, Admin, Vault) */
+    /* Delivery Success Alert Ribbon */
+    .delivery-toast {
+      display: none;
+      background: linear-gradient(90deg, rgba(16,185,129,0.25) 0%, rgba(6,78,59,0.5) 100%);
+      border: 1px solid var(--mint-bright);
+      padding: 8px 14px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      justify-content: space-between;
+      align-items: center;
+      animation: flashGreen 0.4s ease-out;
+    }
+    @keyframes flashGreen {
+      from { background-color: var(--mint-bright); color: #000; }
+      to { background-color: rgba(16,185,129,0.25); color: #fff; }
+    }
+
+    /* Viewport Page Manager */
     .page-viewport {
       flex: 1;
       display: flex;
@@ -257,7 +274,7 @@
       display: flex;
     }
 
-    /* 1. WORKSPACE VIEW (2-COLUMN GRID) */
+    /* Page 1: Workspace */
     .master-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -455,7 +472,7 @@
       cursor: pointer;
     }
 
-    /* 2. DEDICATED FULL-PAGE VIEW CONTAINERS (Dispatch, Admin, Vault) */
+    /* Full-Page Views */
     .fullpage-container {
       flex: 1;
       padding: 12px;
@@ -482,7 +499,7 @@
       letter-spacing: 0.05em;
     }
 
-    /* FOOTER STRIP */
+    /* Footer */
     .seal-strip {
       background: #020703;
       border-top: 1px solid var(--card-border);
@@ -526,8 +543,7 @@
   <!-- Top Crown Header Ribbon -->
   <header class="app-header">
     <div class="header-left">
-      <!-- Authentic Non-Generic Hexagonal Vector Shield Logo -->
-      <div class="brand-logo-container" onclick="switchPage('workspace')" title="Click to return to active desk workspace">
+      <div class="brand-logo-container" onclick="switchPage('workspace')" title="Return to active investigation workspace">
         <div class="brand-hex-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mint-bright);">
             <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
@@ -552,18 +568,26 @@
       </div>
     </div>
     
-    <!-- Top Action Tabs with Active State Tracking -->
     <div class="header-actions">
       <button class="btn-action" id="btn-fullscreen" onclick="toggleFullScreen()" style="border-color:var(--mint); color:var(--mint-bright); background:rgba(16,185,129,0.08);">⛶ FULL SCREEN</button>
       <button class="btn-action" onclick="popOutVisual()" style="border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.08);">⧉ POP OUT VISUAL</button>
-      <button class="btn-action btn-archive" id="tab-btn-vault" onclick="switchPage('vault')">📁 ARCHIVE VAULT ( <span id="archive-count">2</span> )</button>
-      <button class="btn-action btn-dispatch" id="tab-btn-dispatch" onclick="switchPage('dispatch')">CENTRAL DISPATCH</button>
+      <button class="btn-action btn-dispatch" id="tab-btn-dispatch" onclick="switchPage('dispatch')">CENTRAL DISPATCH ( <span id="dispatch-count">1</span> )</button>
+      <button class="btn-action btn-archive" id="tab-btn-vault" onclick="switchPage('vault')">📁 ARCHIVE VAULT ( <span id="vault-count">1</span> )</button>
       <button class="btn-action btn-admin" id="tab-btn-admin" onclick="switchPage('admin')">ADMIN OPS</button>
-      <button class="btn-action" onclick="nextTarget()" style="border-color:var(--mint); color:var(--mint-bright);">+ NEW TARGET</button>
+      <button class="btn-action" onclick="nextTarget()" style="border-color:var(--mint); color:var(--mint-bright);">+ NEW INVESTIGATION</button>
     </div>
   </header>
 
-  <!-- Desk Selection Bar (Switches Back to Live Workspace View) -->
+  <!-- Delivery Toast -->
+  <div class="delivery-toast" id="delivery-toast">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="background:var(--mint-bright); color:#000; border-radius:50%; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-weight:900;">✓</span>
+      <span id="delivery-toast-msg">STATUTORY DELIVERY CONFIRMED: Case submitted to receiving agency intake desk.</span>
+    </div>
+    <span style="font-size:9.5px; color:var(--mint-bright);" id="delivery-toast-receipt">RECEIPT #RFJ-2026-99210-STAMPED</span>
+  </div>
+
+  <!-- Desks -->
   <div class="desk-bar">
     <div class="desk-chip active" id="desk-chip-1" onclick="selectDesk(1)">● DESK 1: IRAN DUAL-USE VALVE FLOW <span style="color:var(--amber);">$10M RFJ</span></div>
     <div class="desk-chip" id="desk-chip-2" onclick="selectDesk(2)">○ DESK 2: BALTIC SHADOW FLEET <span style="color:var(--cyan);">DOJ FORFEITURE</span></div>
@@ -572,7 +596,7 @@
     <div style="margin-left:auto; font-family:var(--font-mono); font-size:9.5px; color:var(--mint-bright);" id="active-desk-label">ACTIVE VIEW: ● DESK 1 WORKSPACE</div>
   </div>
 
-  <!-- Operational Step Gates (1 to 5) -->
+  <!-- Operational Step Gates -->
   <div class="step-bar" id="step-bar-container">
     <div class="step-chip active" id="step-btn-1" onclick="selectStepGate(1)">1. DOSSIER &amp; TARGET</div>
     <div class="step-chip" id="step-btn-2" onclick="selectStepGate(2)">2. MISCONDUCT &amp; STATUTES</div>
@@ -584,10 +608,10 @@
     </div>
   </div>
 
-  <!-- Assistant Banner & Prompt Chips -->
+  <!-- Assistant Banner -->
   <div class="assistant-banner" id="assistant-banner-container">
     <div class="banner-text">
-      Dossier: <strong>FILE-2026-IRN-SDN-092</strong> &bull; Tracking: <span style="color:var(--amber); font-family:var(--font-mono);">SAW-2026-IRN-4819</span>. Walk through each gate above to review evidence prior to sealing.
+      Dossier: <strong id="banner-file-id" style="color:var(--text-bright);">FILE-2026-IRN-SDN-092</strong> &bull; Tracking: <span id="banner-saw-code" style="color:var(--amber); font-family:var(--font-mono); font-weight:800;">SAW-2026-IRN-4819</span>. Walk through each gate above to review evidence prior to sealing.
     </div>
     <div class="prompt-chip-row">
       <button class="prompt-chip" onclick="askChip('🎯 What Makes This Perfect?')">🎯 What Makes This Perfect?</button>
@@ -601,53 +625,49 @@
   <!-- ==================== PAGE VIEWPORT ==================== -->
   <div class="page-viewport">
 
-    <!-- PAGE 1: LIVE INVESTIGATION WORKSPACE (ACTIVE BY DEFAULT) -->
+    <!-- PAGE 1: WORKSPACE -->
     <div class="page-view active-page" id="page-workspace">
       <main class="master-grid">
 
-        <!-- LEFT COLUMN: COMPLETE DOSSIER READER -->
         <section class="dossier-column">
           <div class="dossier-header">
-            <span style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:10.5px;">DOSSIER BRIEF // SAW-2026-IRN-4819</span>
+            <span id="brief-header-title" style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:10.5px;">DOSSIER BRIEF // SAW-2026-IRN-4819</span>
             <span style="color:var(--amber); font-family:var(--font-mono); font-size:9.5px;" id="dossier-gate-indicator">STAGE: GATE 1 VERIFICATION</span>
           </div>
           <div class="dossier-body" id="dossier-scroll-body">
             
-            <!-- § 1.0 TARGET & ENTERPRISE -->
             <div class="dossier-section highlighted-gate" id="sec-1">
               <div class="dossier-sec-header">
                 <span style="color:var(--mint-bright);">§ 1.0 TARGET ENTITY &amp; ENTERPRISE</span>
-                <span style="color:var(--text-dim);">GATE 1</span>
+                <span style="color:var(--text-dim);" id="sec-1-gate-tag">GATE 1</span>
               </div>
-              <div class="data-row"><span class="data-label">PRIMARY TARGET:</span><span class="data-val">Tehran Industrial Valve Consortium (TIVC)</span></div>
-              <div class="data-row"><span class="data-label">OFAC SDN STATUS:</span><span class="data-val" style="color:var(--red);">SDGT / IRAN-TRA-2024 (Specially Designated Global Terrorist)</span></div>
-              <div class="data-row"><span class="data-label">FRONT SHELLS:</span><span class="data-val">Al-Muntada Logistics FZE (Dubai) &bull; PetroFlow Trading GmbH (Hamburg)</span></div>
-              <div class="data-row"><span class="data-label">UBO IDENTITY:</span><span class="data-val">Farhad Ghasemi (IRGC Quds Force Logistics Conduit)</span></div>
+              <div class="data-row"><span class="data-label">FILE NUMBER:</span><span class="data-val" id="doss-file-no" style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800;">FILE-2026-IRN-SDN-092</span></div>
+              <div class="data-row"><span class="data-label">PRIMARY TARGET:</span><span class="data-val" id="doss-target-name">Tehran Industrial Valve Consortium (TIVC)</span></div>
+              <div class="data-row"><span class="data-label">OFAC SDN STATUS:</span><span class="data-val" id="doss-ofac-status" style="color:var(--red);">SDGT / IRAN-TRA-2024 (Specially Designated Global Terrorist)</span></div>
+              <div class="data-row"><span class="data-label">FRONT SHELLS:</span><span class="data-val" id="doss-shells">Al-Muntada Logistics FZE (Dubai) &bull; PetroFlow Trading GmbH (Hamburg)</span></div>
+              <div class="data-row"><span class="data-label">UBO IDENTITY:</span><span class="data-val" id="doss-ubo">Farhad Ghasemi (IRGC Quds Force Logistics Conduit)</span></div>
             </div>
 
-            <!-- § 2.0 STATUTORY VIOLATIONS -->
             <div class="dossier-section" id="sec-2">
               <div class="dossier-sec-header">
                 <span style="color:var(--amber);">§ 2.0 STATUTORY VIOLATIONS &amp; COUNTS</span>
                 <span style="color:var(--text-dim);">GATE 2</span>
               </div>
-              <div class="data-row"><span class="data-label">COUNT 1 (IEEPA):</span><span class="data-val">50 U.S.C. § 1705 — Willful Evasion of Iran Sanctions (Missile dual-use valves)</span></div>
-              <div class="data-row"><span class="data-label">COUNT 2 (TERRORISM):</span><span class="data-val">18 U.S.C. § 2339B — Providing Material Support to Designated Foreign Terrorist Org</span></div>
-              <div class="data-row"><span class="data-label">COUNT 3 (MONEY LAUNDERING):</span><span class="data-val">18 U.S.C. § 1956(a)(2) — International Concealment &amp; Wire Layering</span></div>
+              <div class="data-row"><span class="data-label">COUNT 1 (IEEPA):</span><span class="data-val" id="doss-count-1">50 U.S.C. § 1705 — Willful Evasion of Iran Sanctions (Missile dual-use valves)</span></div>
+              <div class="data-row"><span class="data-label">COUNT 2 (TERRORISM):</span><span class="data-val" id="doss-count-2">18 U.S.C. § 2339B — Providing Material Support to Designated Foreign Terrorist Org</span></div>
+              <div class="data-row"><span class="data-label">COUNT 3 (MONEY LAUNDERING):</span><span class="data-val" id="doss-count-3">18 U.S.C. § 1956(a)(2) — International Concealment &amp; Wire Layering</span></div>
             </div>
 
-            <!-- § 3.0 URGENCY & SEIZURE WINDOW -->
             <div class="dossier-section" id="sec-3">
               <div class="dossier-sec-header">
                 <span style="color:var(--cyan);">§ 3.0 SEIZURE WINDOW &amp; CAPITAL FLIGHT</span>
                 <span style="color:var(--amber);">GATE 3: CRITICAL</span>
               </div>
-              <div class="data-row"><span class="data-label">ESCROW ATTACHMENT:</span><span class="data-val" style="color:var(--cyan); font-weight:700;">Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)</span></div>
-              <div class="data-row"><span class="data-label">CLEARING CHOKEPOINT:</span><span class="data-val">SDNY USD Correspondent Clearing Bank (JPMorgan Chase NY)</span></div>
-              <div class="data-row"><span class="data-label">CAPITAL FLIGHT CLOCK:</span><span class="data-val" style="color:var(--amber);">Wire execution scheduled in 48–72 hours prior to final release.</span></div>
+              <div class="data-row"><span class="data-label">ESCROW ATTACHMENT:</span><span class="data-val" id="doss-escrow" style="color:var(--cyan); font-weight:700;">Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)</span></div>
+              <div class="data-row"><span class="data-label">CLEARING CHOKEPOINT:</span><span class="data-val" id="doss-clearing">SDNY USD Correspondent Clearing Bank (JPMorgan Chase NY)</span></div>
+              <div class="data-row"><span class="data-label">CAPITAL FLIGHT CLOCK:</span><span class="data-val" id="doss-window" style="color:var(--amber);">Wire execution scheduled in 48–72 hours prior to final release.</span></div>
             </div>
 
-            <!-- § 4.0 MULTI-AGENCY DE-CONFLICT -->
             <div class="dossier-section" id="sec-4">
               <div class="dossier-sec-header">
                 <span style="color:var(--mint-bright);">§ 4.0 DE-CONFLICT &amp; EVIDENTIARY INTEGRITY</span>
@@ -655,16 +675,15 @@
               </div>
               <div class="data-row"><span class="data-label">CORROBORATION:</span><span class="data-val">3-Pillar Corroborated (Financial 99.98% &bull; Technical 99.95% &bull; Temporal 100%)</span></div>
               <div class="data-row"><span class="data-label">DE-CONFLICT AUDIT:</span><span class="data-val" style="color:var(--mint-bright);">PACER / FinCEN Check Complete — ZERO Active Conflicting Dockets</span></div>
-              <div class="data-row"><span class="data-label">SHA-256 ROOT:</span><span class="data-val" style="font-family:var(--font-mono); font-size:9.5px;">4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14</span></div>
+              <div class="data-row"><span class="data-label">SHA-256 ROOT:</span><span class="data-val" id="doss-hash" style="font-family:var(--font-mono); font-size:9.5px;">4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14</span></div>
             </div>
 
-            <!-- § 5.0 PARALLEL STATUTORY ACTIONS & JURISDICTIONAL HOOKS -->
             <div class="dossier-section" id="sec-5">
               <div class="dossier-sec-header">
                 <span style="color:var(--mint-bright);">§ 5.0 PARALLEL STATUTORY ACTIONS &amp; HOOKS</span>
                 <span style="color:var(--cyan);">GATE 5</span>
               </div>
-              <div class="data-row"><span class="data-label">DESTINATION DESK:</span><span class="data-val">State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture</span></div>
+              <div class="data-row"><span class="data-label">DESTINATION DESK:</span><span class="data-val" id="doss-dest">State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture</span></div>
               <div class="data-row"><span class="data-label">BOUNTY CLAIM:</span><span class="data-val" style="color:var(--amber); font-weight:700;">10% – 30% Statutory Recovery (FinCEN 31 U.S.C. § 5323 / RFJ)</span></div>
               
               <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(56,189,248,0.3); border-radius:4px; padding:5px 7px; margin-top:3px;">
@@ -695,13 +714,13 @@
           </div>
         </section>
 
-        <!-- RIGHT COLUMN: RADAR + CONSULTATION TERMINAL -->
+        <!-- Right Column -->
         <section class="interactive-column">
           
           <div class="radar-card">
             <div style="padding:4px 8px; background:rgba(0,0,0,0.5); border-bottom:1px solid var(--card-border); font-family:var(--font-mono); font-size:9.5px; color:var(--mint-bright); display:flex; justify-content:space-between;">
               <span>LIVE AIS / NETWORK RADAR</span>
-              <span style="color:var(--cyan);">TARGET: TEHRAN-VALVES[.]IR</span>
+              <span id="radar-target-label" style="color:var(--cyan);">TARGET: TEHRAN-VALVES[.]IR</span>
             </div>
             <div class="radar-canvas-container">
               <div class="radar-grid-ring" style="width:140px; height:140px;"></div>
@@ -712,7 +731,7 @@
               <div class="radar-blip" style="top:40px; left:60px;"></div>
               <div class="radar-blip" style="bottom:45px; right:65px; background:var(--amber); box-shadow:0 0 8px var(--amber);"></div>
               
-              <div style="position:absolute; bottom:4px; left:8px; font-family:var(--font-mono); font-size:8.5px; color:var(--text-dim);">
+              <div id="radar-c2-label" style="position:absolute; bottom:4px; left:8px; font-family:var(--font-mono); font-size:8.5px; color:var(--text-dim);">
                 C2 IP: 185.143.23.14 (IR) &bull; PORT: 443 &bull; TLSv1.3
               </div>
             </div>
@@ -739,13 +758,13 @@
       </main>
     </div>
 
-    <!-- PAGE 2: CENTRAL DISPATCH & DELIVERY CLEARINGHOUSE (FULL PAGE VIEW) -->
+    <!-- PAGE 2: CENTRAL DISPATCH & DELIVERY CLEARINGHOUSE (STEP 2 IN LIFECYCLE) -->
     <div class="page-view" id="page-dispatch">
       <div class="fullpage-container">
         <div class="page-title-bar">
           <div>
             <span class="page-title" style="color:var(--amber);">📋 CENTRAL DISPATCH &amp; STATUTORY DELIVERY CLEARINGHOUSE</span>
-            <div style="color:var(--text-dim); font-size:10px; margin-top:2px;">Centralized triage, automated multi-agency de-confliction, and encrypted statutory transmittal engine.</div>
+            <div style="color:var(--text-dim); font-size:10px; margin-top:2px;">Sealed dossiers queue here for final statutory transmittal. Transmitting delivers to the agency and archives the record.</div>
           </div>
           <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
         </div>
@@ -769,55 +788,47 @@
           </div>
           <div style="background:rgba(245,158,11,0.08); border:1px solid var(--amber); border-radius:6px; padding:8px;">
             <div style="color:var(--amber); font-family:var(--font-mono); font-size:10px; font-weight:800;">CHECK 4: ASSET CHOKEPOINT</div>
-            <div style="color:#fff; font-size:11px; margin-top:2px;">Escrow #9042-DE ($4.2M)</div>
+            <div style="color:#fff; font-size:11px; margin-top:2px;">Escrow Cleared</div>
             <div style="color:var(--text-dim); font-size:9.5px;">SDNY USD clearing verified</div>
           </div>
         </div>
 
         <!-- Priority Triage Queue Table -->
         <div style="background:rgba(0,0,0,0.5); border:1px solid var(--card-border); border-radius:6px; overflow:hidden;">
-          <div style="background:rgba(5,15,9,0.98); padding:8px 12px; font-family:var(--font-mono); font-size:10.5px; font-weight:800; color:var(--text-bright); border-bottom:1px solid var(--card-border);">
-            CENTRAL INGESTION &amp; DELIVERY QUEUE
+          <div style="background:rgba(5,15,9,0.98); padding:8px 12px; font-family:var(--font-mono); font-size:10.5px; font-weight:800; color:var(--text-bright); border-bottom:1px solid var(--card-border); display:flex; justify-content:space-between;">
+            <span>ACTIVE TRANSMITTAL QUEUE</span>
+            <span style="color:var(--amber);" id="dispatch-queue-indicator">1 DOSSIER READY FOR TRANSMISSION</span>
           </div>
           
-          <!-- Row 1: Iran -->
-          <div style="padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="background:rgba(239,68,68,0.15); border:1px solid var(--red); color:var(--red); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:3px;">P1 CRITICAL</span>
-                <span style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:11px;">SAW-2026-IRN-4819</span>
-                <span style="color:#fff; font-weight:700; font-size:11px;">Tehran Industrial Valve Consortium (TIVC)</span>
-              </div>
-              <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
-                Statutory Violations: IEEPA 50 U.S.C. § 1705 &bull; Seizure Target: $4.2M Escrow Clearing Wire &bull; Seizure Window: &lt; 48 hours
-              </div>
-            </div>
-            <button onclick="dispatchCase('SAW-2026-IRN-4819')" style="background:linear-gradient(180deg, #d97706, #b45309); border:1px solid var(--amber); color:#fff; font-family:var(--font-mono); font-weight:800; font-size:10px; padding:6px 14px; border-radius:4px; cursor:pointer;">
-              🚀 TRANSMIT TO RFJ / FINCEN
-            </button>
-          </div>
-
-          <!-- Row 2: Shadow Fleet -->
-          <div style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:3px;">P2 MONITORED</span>
-                <span style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:11px;">SAW-2026-SHADOW-8120</span>
-                <span style="color:#fff; font-weight:700; font-size:11px;">Baltic Shadow Fleet STS Tanker (IMO 9283746)</span>
-              </div>
-              <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
-                Statutory Violations: Price Cap Evasion / Admiralty &bull; Seizure Target: Vessel Hull + Escrow ($28.5M) &bull; Status: Dark AIS ping logged
-              </div>
-            </div>
-            <button onclick="dispatchCase('SAW-2026-SHADOW-8120')" style="background:rgba(56,189,248,0.15); border:1px solid var(--cyan); color:var(--cyan); font-family:var(--font-mono); font-weight:800; font-size:10px; padding:6px 14px; border-radius:4px; cursor:pointer;">
-              TRANSMIT FORFEITURE NOTICE
-            </button>
+          <div id="dispatch-queue-list">
+            <!-- Dynamically populated from dispatchQueue -->
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PAGE 3: ADMIN OPS & DECOUPLING PANEL (FULL PAGE VIEW) -->
+    <!-- PAGE 3: ARCHIVE VAULT (STEP 3 IN LIFECYCLE) -->
+    <div class="page-view" id="page-vault">
+      <div class="fullpage-container">
+        <div class="page-title-bar">
+          <div>
+            <span class="page-title" style="color:var(--cyan);">📂 PERMANENT ARCHIVE &amp; SEALED VAULT</span>
+            <div style="color:var(--text-dim); font-size:10px; margin-top:2px;">Preserved under FRE 902(14) evidentiary standards &bull; Location: <code>data\aegis-vault\sealed-records\</code></div>
+          </div>
+          <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
+        </div>
+
+        <div style="color:var(--text-dim); font-size:10.5px;">
+          Cases here have been delivered to receiving federal agencies. Operators can export certified prosecutor binders or reopen files to contribute supplemental telemetry without creating duplicate files.
+        </div>
+
+        <div id="vault-records-list" style="display:flex; flex-direction:column; gap:8px;">
+          <!-- Dynamically populated from vaultArchive -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: ADMIN OPS -->
     <div class="page-view" id="page-admin">
       <div class="fullpage-container">
         <div class="page-title-bar">
@@ -828,7 +839,6 @@
           <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
         </div>
 
-        <!-- Node Status Cards -->
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div style="background:rgba(0,0,0,0.5); border:1px solid var(--card-border); border-radius:6px; padding:12px;">
             <div style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:11px;">CROWN SERVER NODE INTEGRITY</div>
@@ -851,7 +861,6 @@
           </div>
         </div>
 
-        <!-- Remote Decoupling & Bricking Controls -->
         <div style="background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.3); border-radius:6px; padding:14px;">
           <div style="color:var(--red); font-family:var(--font-mono); font-weight:800; font-size:12px;">EMERGENCY OPERATOR NODE DECOUPLING &amp; REMOTE WIPE</div>
           <div style="color:var(--text-dim); font-size:10.5px; margin-top:4px;">
@@ -869,30 +878,9 @@
       </div>
     </div>
 
-    <!-- PAGE 4: ARCHIVE & REVAMP VAULT (FULL PAGE VIEW) -->
-    <div class="page-view" id="page-vault">
-      <div class="fullpage-container">
-        <div class="page-title-bar">
-          <div>
-            <span class="page-title" style="color:var(--cyan);">📂 SEALED DOSSIERS &amp; REVAMP ARCHIVE VAULT</span>
-            <div style="color:var(--text-dim); font-size:10px; margin-top:2px;">Location: <code>C:\Users\casey\alt-shift-x\data\aegis-vault\sealed-records\</code></div>
-          </div>
-          <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
-        </div>
-
-        <div style="color:var(--text-dim); font-size:10.5px;">
-          Sealed cases preserved under FRE 902(14) evidentiary standards. Operators can audit past cases, export certified prosecutor binders, or reopen files to contribute supplemental telemetry without creating duplicate files.
-        </div>
-
-        <div id="vault-records-list" style="display:flex; flex-direction:column; gap:8px;">
-          <!-- Injected via JavaScript -->
-        </div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- ATTACHMENT VAULT FOOTER STRIP -->
+  <!-- Bottom Strip -->
   <footer class="seal-strip">
     <div class="attachment-meta">
       <div style="color:var(--mint); font-weight:800; font-size:9px; text-transform:uppercase;">
@@ -900,12 +888,12 @@
       </div>
       <div>
         <span style="color:var(--text-dim);">IDENTIFIED SEIZURE TARGET:</span> 
-        <span style="color:var(--cyan); font-weight:700;">Intermediary Escrow Acct #9042-DE ($4.2M)</span>
+        <span id="footer-escrow-target" style="color:var(--cyan); font-weight:700;">Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)</span>
         <span style="color:var(--text-dim); margin-left:6px;">TELEMETRY:</span>
-        <span style="color:var(--mint-bright);">c2.tehran-valves[.]ir</span>
+        <span id="footer-c2-target" style="color:var(--mint-bright);">c2.tehran-valves[.]ir</span>
       </div>
     </div>
-    <button class="btn-seal" onclick="sealDossierAndArchive()">
+    <button class="btn-seal" onclick="sealDossierAndRouteToDispatch()">
       🔒 SEAL &amp; QUEUE FOR DISPATCH
     </button>
   </footer>
@@ -914,57 +902,156 @@
     let currentPosture = 'SOLO';
     let currentGate = 1;
     let activeDesk = 1;
-    let sealedCases = [
-      {
-        code: 'SAW-2026-IRN-4819',
-        target: 'Tehran Industrial Valve Consortium (TIVC)',
-        seizure: 'Intermediary Escrow Acct #9042-DE ($4.2M)',
-        hash: '4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14',
-        date: new Date().toISOString()
-      },
+
+    // ACTIVE TARGET RECORD IN WORKSPACE (STRICT SYNC)
+    let currentTarget = {
+      code: 'SAW-2026-IRN-4819',
+      file: 'FILE-2026-IRN-SDN-092',
+      target: 'Tehran Industrial Valve Consortium (TIVC)',
+      ofac: 'SDGT / IRAN-TRA-2024 (Specially Designated Global Terrorist)',
+      shells: 'Al-Muntada Logistics FZE (Dubai) • PetroFlow Trading GmbH (Hamburg)',
+      ubo: 'Farhad Ghasemi (IRGC Quds Force Logistics Conduit)',
+      counts: [
+        '50 U.S.C. § 1705 — Willful Evasion of Iran Sanctions (Missile dual-use valves)',
+        '18 U.S.C. § 2339B — Providing Material Support to Designated Foreign Terrorist Org',
+        '18 U.S.C. § 1956(a)(2) — International Concealment & Wire Layering'
+      ],
+      escrow: 'Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)',
+      clearing: 'SDNY USD Correspondent Clearing Bank (JPMorgan Chase NY)',
+      window: 'Wire execution scheduled in 48–72 hours prior to final release.',
+      hash: '4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14',
+      c2: 'c2.tehran-valves[.]ir | 185.143.23.14',
+      radarTarget: 'TEHRAN-VALVES[.]IR',
+      dest: 'State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture'
+    };
+
+    // QUEUES (LIFECYCLE PIPELINE)
+    let dispatchQueue = [];
+    let vaultArchive = [
       {
         code: 'SAW-2026-SHADOW-8120',
+        file: 'FILE-2026-BALT-SHADOW-014',
         target: 'Baltic Crude Transshipment STS (IMO 9283746)',
         seizure: 'Vessel Hull & Escrow ($28.5M)',
         hash: '7f9a810c34e287a192b0c3419082acde448810992384a1002938472910471928',
-        date: new Date().toISOString()
+        deliveredAt: '2026-12-06T22:14:00Z',
+        receipt: 'DOJ-KLEPTO-2026-8812'
       }
     ];
 
-    // 1. PAGE SWITCHER ARCHITECTURE (Full View Swapping)
+    // MULTI-TARGET POOL PER DESK (STRICT FILE + CODE INCREMENTS)
+    const deskTargetPool = {
+      1: [
+        {
+          code: 'SAW-2026-IRN-4819', file: 'FILE-2026-IRN-SDN-092',
+          target: 'Tehran Industrial Valve Consortium (TIVC)',
+          ofac: 'SDGT / IRAN-TRA-2024 (Specially Designated Global Terrorist)',
+          shells: 'Al-Muntada Logistics FZE (Dubai) • PetroFlow Trading GmbH (Hamburg)',
+          ubo: 'Farhad Ghasemi (IRGC Quds Force Logistics Conduit)',
+          counts: [
+            '50 U.S.C. § 1705 — Willful Evasion of Iran Sanctions (Missile dual-use valves)',
+            '18 U.S.C. § 2339B — Providing Material Support to Designated Foreign Terrorist Org',
+            '18 U.S.C. § 1956(a)(2) — International Concealment & Wire Layering'
+          ],
+          escrow: 'Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)',
+          clearing: 'SDNY USD Correspondent Clearing Bank (JPMorgan Chase NY)',
+          window: 'Wire execution scheduled in 48–72 hours prior to final release.',
+          hash: '4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14',
+          c2: 'c2.tehran-valves[.]ir | 185.143.23.14',
+          radarTarget: 'TEHRAN-VALVES[.]IR',
+          dest: 'State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture'
+        },
+        {
+          code: 'SAW-2026-IRN-4820', file: 'FILE-2026-IRN-SDN-093',
+          target: 'Khorasan Advanced Centrifuge Mechanics LLC',
+          ofac: 'NPWMD / IRAN-AEOI-2025 (Non-Proliferation Weapons of Mass Destruction)',
+          shells: 'BlueCaspian Marine FZC (Sharjah) • Eurasia CNC Transshipment SRL (Bucharest)',
+          ubo: 'Mohsen Daneshgar (AEOI Senior Procurement Officer)',
+          counts: [
+            '50 U.S.C. § 1705 — Procurement of Controlled Maraging Steel & Carbon Fiber',
+            '18 U.S.C. § 1001 — False Statements on Shipper Export Declarations (SED)',
+            '18 U.S.C. § 1956 — Laundering Monetary Instruments through UAE Free Zone'
+          ],
+          escrow: 'Standard Chartered Escrow Ref #DXB-8812 ($6,850,000.00 USD)',
+          clearing: 'BNY Mellon SDNY USD Clearing Conduit',
+          window: 'Vessel loading at Jebel Ali in 36 hours. Capital movement imminent.',
+          hash: 'c812d091e77b441a2938c1092fe88419aab12101a18c8942ea0422c8841a12e9',
+          c2: 'api.khorasan-tech[.]ir | 194.225.72.88',
+          radarTarget: 'KHORASAN-CNC[.]IR',
+          dest: 'FinCEN 31 U.S.C. § 5323 / State Dept RFJ Non-Proliferation'
+        },
+        {
+          code: 'SAW-2026-IRN-4821', file: 'FILE-2026-IRN-SDN-094',
+          target: 'Saman Titanium Aerospace Ingot Syndicate',
+          ofac: 'SDGT / IRGC-ASF-2026 (IRGC Aerospace Force Supplier)',
+          shells: 'Gulf Orbit General Trading LLC (Ras Al Khaimah) • Bosphorus Metalist AS (Istanbul)',
+          ubo: 'Reza Heidari (IRGC Aerospace Logistics Liaison)',
+          counts: [
+            '50 U.S.C. § 1705 — Unlawful Export of Grade 5 Titanium for Ballistic Casings',
+            '18 U.S.C. § 371 — Conspiracy to Defraud the United States',
+            '18 U.S.C. § 1957 — Monetary Transactions Derived from Specified Unlawful Activity'
+          ],
+          escrow: 'Emirates NBD Clearing Escrow #TK-4410 ($3,150,000.00 USD)',
+          clearing: 'Citibank N.A. New York USD Correspondent Gateway',
+          window: 'Pre-shipment inspection cleared. Escrow release trigger in 24 hours.',
+          hash: '8f190214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998499210',
+          c2: 'telemetry.titanium-procure[.]ir | 91.240.118.42',
+          radarTarget: 'TITANIUM-FLOW[.]IR',
+          dest: 'DOJ National Security Division / SDNY Asset Forfeiture'
+        }
+      ],
+      2: [
+        {
+          code: 'SAW-2026-SHADOW-8121', file: 'FILE-2026-BALT-SHADOW-015',
+          target: 'Volga-Don Dark Fleet Transshipment Cluster (IMO 9314488 - MT North Star)',
+          ofac: 'RUSSIA-EO14024 (Dark STS Ship-to-Ship Oil Transfer Syndicate)',
+          shells: 'Alva Maritime FZE (Fujairah) • Bellatrix Shipping SA (Panama)',
+          ubo: 'Alexei Gusev (Rosneft Sovereign Proxy)',
+          counts: [
+            '50 U.S.C. § 1705 — Russian Crude Price Cap Sanctions Evasion',
+            '18 U.S.C. § 1956 — Laundering Oil Proceeds via Swiss Commodities Conduit',
+            '46 U.S.C. § 70503 — Flag Fraud & Automatic Identification System Spoofing'
+          ],
+          escrow: 'Vessel Hull Valuation + Escrow Wire #STS-094 ($32,400,000.00 USD)',
+          clearing: 'JPMorgan Chase NY Maritime Clearing Desk',
+          window: 'STS transfer ongoing in international waters off Gulf of Finland.',
+          hash: '9a8f21014c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c199841288',
+          c2: 'relay.volga-shipping[.]ru | 185.220.101.5',
+          radarTarget: 'MT NORTH STAR (IMO 9314488)',
+          dest: 'DOJ Task Force KleptoCapture / FinCEN Maritime Desk'
+        }
+      ]
+    };
+
+    let targetIndices = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    // PAGE SWITCHING
     function switchPage(pageId) {
-      // Hide all pages
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
-      
-      // Remove active state on top tab buttons
       ['vault', 'dispatch', 'admin'].forEach(k => {
         const btn = document.getElementById(`tab-btn-${k}`);
         if (btn) btn.classList.remove('active-tab');
       });
 
-      // Show target page
       const targetPage = document.getElementById(`page-${pageId}`);
       if (targetPage) targetPage.classList.add('active-page');
 
-      // Update button highlight if relevant
       const activeBtn = document.getElementById(`tab-btn-${pageId}`);
       if (activeBtn) activeBtn.classList.add('active-tab');
 
-      // Toggle Desk / Gate Strips visibility based on view
       const isWorkspace = pageId === 'workspace';
-      const stepBar = document.getElementById('step-bar-container');
-      const banner = document.getElementById('assistant-banner-container');
-      if (stepBar) stepBar.style.display = isWorkspace ? 'flex' : 'none';
-      if (banner) banner.style.display = isWorkspace ? 'flex' : 'none';
+      document.getElementById('step-bar-container').style.display = isWorkspace ? 'flex' : 'none';
+      document.getElementById('assistant-banner-container').style.display = isWorkspace ? 'flex' : 'none';
 
       const label = document.getElementById('active-desk-label');
       if (label) {
         if (pageId === 'workspace') label.innerText = `ACTIVE VIEW: ● DESK ${activeDesk} WORKSPACE`;
-        if (pageId === 'dispatch') label.innerText = `ACTIVE VIEW: 📋 CENTRAL DISPATCH`;
+        if (pageId === 'dispatch') label.innerText = `ACTIVE VIEW: 📋 CENTRAL DISPATCH (${dispatchQueue.length} QUEUED)`;
         if (pageId === 'admin') label.innerText = `ACTIVE VIEW: ⚙️ ADMIN OPERATIONS`;
-        if (pageId === 'vault') label.innerText = `ACTIVE VIEW: 📂 ARCHIVE VAULT`;
+        if (pageId === 'vault') label.innerText = `ACTIVE VIEW: 📂 PERMANENT ARCHIVE (${vaultArchive.length} DELIVERED)`;
       }
 
+      if (pageId === 'dispatch') renderDispatchQueue();
       if (pageId === 'vault') renderVaultPage();
     }
 
@@ -974,50 +1061,219 @@
         const chip = document.getElementById(`desk-chip-${i}`);
         if (chip) chip.classList.toggle('active', i === deskNum);
       }
+      const pool = deskTargetPool[activeDesk] || deskTargetPool[1];
+      targetIndices[activeDesk] = 0;
+      loadTargetData(pool[0]);
       switchPage('workspace');
-      appendMsg('AEGIS BOT', `Switched active desk context to <strong>Desk ${deskNum}</strong>.`);
+      appendMsg('AEGIS BOT', `Switched active desk context to <strong>Desk ${deskNum}</strong>. Ingested initial priority target.`);
     }
 
-    // 2. RENDER ARCHIVE VAULT PAGE
+    // STRICT MULTI-FIELD DOSSIER RENDERER (LOCKSTEP NUMBERS)
+    function loadTargetData(t) {
+      currentTarget = t;
+
+      // 1. Global & Header Tags
+      document.getElementById('brief-header-title').innerText = `DOSSIER BRIEF // ${t.code}`;
+      document.getElementById('banner-file-id').innerText = t.file;
+      document.getElementById('banner-saw-code').innerText = t.code;
+
+      // 2. § 1.0 Target & Enterprise
+      document.getElementById('doss-file-no').innerText = t.file;
+      document.getElementById('doss-target-name').innerText = t.target;
+      document.getElementById('doss-ofac-status').innerText = t.ofac;
+      document.getElementById('doss-shells').innerText = t.shells;
+      document.getElementById('doss-ubo').innerText = t.ubo;
+
+      // 3. § 2.0 Violations
+      document.getElementById('doss-count-1').innerText = t.counts[0] || '';
+      document.getElementById('doss-count-2').innerText = t.counts[1] || '';
+      document.getElementById('doss-count-3').innerText = t.counts[2] || '';
+
+      // 4. § 3.0 Urgency & Escrow
+      document.getElementById('doss-escrow').innerText = t.escrow;
+      document.getElementById('doss-clearing').innerText = t.clearing;
+      document.getElementById('doss-window').innerText = t.window;
+
+      // 5. § 4.0 SHA-256 Hash
+      document.getElementById('doss-hash').innerText = t.hash;
+
+      // 6. § 5.0 Destination
+      document.getElementById('doss-dest').innerText = t.dest;
+
+      // 7. Radar & Telemetry
+      document.getElementById('radar-target-label').innerText = `TARGET: ${t.radarTarget}`;
+      document.getElementById('radar-c2-label').innerText = `C2: ${t.c2} • PORT: 443 • TLSv1.3`;
+
+      // 8. Footer Anchors
+      document.getElementById('footer-escrow-target').innerText = t.escrow;
+      document.getElementById('footer-c2-target').innerText = t.c2;
+
+      // Reset to Gate 1
+      selectStepGate(1);
+    }
+
+    // NEW INVESTIGATION ADVANCER
+    function nextTarget() {
+      const pool = deskTargetPool[activeDesk] || deskTargetPool[1];
+      targetIndices[activeDesk] = (targetIndices[activeDesk] + 1) % pool.length;
+      const target = pool[targetIndices[activeDesk]];
+
+      loadTargetData(target);
+      switchPage('workspace');
+
+      appendMsg('AEGIS BOT', `🎯 <strong>NEW INVESTIGATION ADVANCED:</strong> File <code>${target.file}</code> (${target.code}) locked into Desk ${activeDesk} workspace. All 5 gates synchronized.`);
+    }
+
+    // STEP 1 IN LIFECYCLE: SEAL DOSSIER -> ROUTES TO CENTRAL DISPATCH
+    function sealDossierAndRouteToDispatch() {
+      // Check if already in queue or archive
+      if (dispatchQueue.some(d => d.code === currentTarget.code) || vaultArchive.some(v => v.code === currentTarget.code)) {
+        appendMsg('AEGIS BOT', `⚠️ File <strong>${currentTarget.file}</strong> (${currentTarget.code}) is already sealed/queued. Loading next target.`);
+        nextTarget();
+        return;
+      }
+
+      const sealedEntry = {
+        code: currentTarget.code,
+        file: currentTarget.file,
+        target: currentTarget.target,
+        escrow: currentTarget.escrow,
+        dest: currentTarget.dest,
+        hash: currentTarget.hash,
+        sealedAt: new Date().toISOString(),
+        status: 'QUEUED_FOR_DISPATCH'
+      };
+
+      dispatchQueue.push(sealedEntry);
+      updateBadges();
+
+      appendMsg('AEGIS BOT', `🔒 <strong>DOSSIER SEALED UNDER FRE 902(14).</strong> Root stamped: <code>${currentTarget.hash.substring(0, 16)}...</code>. Routing file directly to <strong>Central Dispatch</strong> for delivery.`);
+      switchPage('dispatch');
+    }
+
+    // STEP 2 IN LIFECYCLE: RENDER CENTRAL DISPATCH QUEUE
+    function renderDispatchQueue() {
+      const container = document.getElementById('dispatch-queue-list');
+      const ind = document.getElementById('dispatch-queue-indicator');
+      ind.innerText = `${dispatchQueue.length} DOSSIER(S) READY FOR STATUTORY DELIVERY`;
+
+      if (dispatchQueue.length === 0) {
+        container.innerHTML = `
+          <div style="padding:16px; text-align:center; color:var(--text-dim); font-size:11px;">
+            Zero pending files in dispatch queue. All sealed dossiers have been transmitted to federal agency desks.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dispatchQueue.map(d => `
+        <div style="padding:12px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="background:rgba(245,158,11,0.18); border:1px solid var(--amber); color:var(--amber); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:3px;">P1 CRITICAL</span>
+              <span style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:11.5px;">${d.file}</span>
+              <span style="color:var(--text-dim); font-family:var(--font-mono); font-size:10px;">(${d.code})</span>
+              <span style="color:#fff; font-weight:700; font-size:11px; margin-left:4px;">${d.target}</span>
+            </div>
+            <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
+              Seizure Target: <strong style="color:var(--cyan);">${d.escrow}</strong> &bull; Agency Desk: ${d.dest}
+            </div>
+            <div style="color:var(--mint); font-family:var(--font-mono); font-size:9px; margin-top:2px;">
+              FRE 902(14) Merkle Root: ${d.hash}
+            </div>
+          </div>
+          <button onclick="executeStatutoryDelivery('${d.code}')" style="background:linear-gradient(180deg, #10b981, #059669); border:1px solid var(--mint-bright); color:#fff; font-family:var(--font-mono); font-weight:800; font-size:10.5px; padding:7px 16px; border-radius:4px; cursor:pointer; box-shadow:0 0 10px rgba(16,185,129,0.3);">
+            🚀 TRANSMIT TO AGENCY NOW
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // STEP 3 IN LIFECYCLE: EXECUTE DELIVERY & MOVE TO ARCHIVE VAULT
+    function executeStatutoryDelivery(sawCode) {
+      const idx = dispatchQueue.findIndex(d => d.code === sawCode);
+      if (idx === -1) return;
+
+      const item = dispatchQueue.splice(idx, 1)[0];
+      const receiptNo = `RFJ-STAMP-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      // Move into permanent vault archive
+      vaultArchive.unshift({
+        code: item.code,
+        file: item.file,
+        target: item.target,
+        seizure: item.escrow,
+        hash: item.hash,
+        deliveredAt: new Date().toISOString(),
+        receipt: receiptNo
+      });
+
+      updateBadges();
+
+      // Show Delivery Success Notification Toast
+      const toast = document.getElementById('delivery-toast');
+      document.getElementById('delivery-toast-msg').innerHTML = `STATUTORY DELIVERY CONFIRMED: <strong>${item.file}</strong> (${item.code}) transmitted and accepted by receiving agency intake desk.`;
+      document.getElementById('delivery-toast-receipt').innerText = `RECEIPT #${receiptNo}`;
+      toast.style.display = 'flex';
+
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 7000);
+
+      appendMsg('AEGIS BOT', `🚀 <strong>STATUTORY DELIVERY CONFIRMED:</strong> Transmitted <code>${item.file}</code> (${item.code}) to agency intake. Receipt: <code>#${receiptNo}</code>. Case permanently archived.`);
+      
+      // Route to Archive Vault to verify delivery record
+      switchPage('vault');
+    }
+
+    // STEP 4 IN LIFECYCLE: RENDER ARCHIVE VAULT
     function renderVaultPage() {
       const container = document.getElementById('vault-records-list');
-      const countEl = document.getElementById('archive-count');
-      if (countEl) countEl.innerText = sealedCases.length;
+      updateBadges();
+
       if (!container) return;
 
-      container.innerHTML = sealedCases.map(c => `
+      container.innerHTML = vaultArchive.map(c => `
         <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(52,211,153,0.22); border-radius:6px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="color:var(--mint-bright); font-weight:800; font-family:var(--font-mono); font-size:12px;">${c.code}</div>
-            <div style="color:#fff; font-size:11px; margin-top:2px;">Target: <strong>${c.target}</strong> &bull; Seizure Attachment: <span style="color:var(--cyan);">${c.seizure}</span></div>
-            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:9.5px; margin-top:3px;">FRE 902(14) SHA-256: ${c.hash}</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="background:rgba(16,185,129,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:1px 6px; border-radius:3px;">DELIVERED</span>
+              <span style="color:var(--mint-bright); font-weight:800; font-family:var(--font-mono); font-size:12px;">${c.file || c.code}</span>
+              <span style="color:var(--text-dim); font-family:var(--font-mono); font-size:10px;">(${c.code})</span>
+            </div>
+            <div style="color:#fff; font-size:11px; margin-top:3px;">Target: <strong>${c.target}</strong> &bull; Seizure Attachment: <span style="color:var(--cyan);">${c.seizure}</span></div>
+            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:9px; margin-top:2px;">FRE 902(14) SHA-256: ${c.hash}</div>
+            <div style="color:var(--amber); font-family:var(--font-mono); font-size:9px; margin-top:1px;">Delivery Receipt: ${c.receipt} &bull; Delivered: ${new Date(c.deliveredAt).toLocaleTimeString()}</div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn-action" style="border-color:var(--cyan); color:var(--cyan);" onclick="exportBinder('${c.code}')">EXPORT BINDER</button>
-            <button class="btn-action" style="border-color:var(--mint); color:var(--mint-bright);" onclick="reopenDossier('${c.code}')">REOPEN / CONTRIBUTE</button>
+            <button class="btn-action" style="border-color:var(--mint); color:var(--mint-bright);" onclick="reopenDossier('${c.code}')">REOPEN / AUDIT</button>
           </div>
         </div>
       `).join('');
     }
 
+    function updateBadges() {
+      const dCount = document.getElementById('dispatch-count');
+      const vCount = document.getElementById('vault-count');
+      if (dCount) dCount.innerText = dispatchQueue.length;
+      if (vCount) vCount.innerText = vaultArchive.length;
+    }
+
     function exportBinder(code) {
-      alert(`[✓] Exported Certified FRE 902(14) Package for ${code}\nSaved to: data\\aegis-vault\\transmittals\\${code}.json`);
+      alert(`[✓] Exported Certified FRE 902(14) Delivery Package for ${code}\nSaved to: data\\aegis-vault\\transmittals\\${code}-CERTIFIED.json`);
     }
 
     function reopenDossier(code) {
       switchPage('workspace');
-      appendMsg('AEGIS BOT', `📂 Reopened sealed file <strong>${code}</strong> in Workspace for supplemental telemetry contribution.`);
-    }
-
-    function dispatchCase(code) {
-      alert(`🚀 STATUTORY TRANSMITTAL CONFIRMED\n\nDossier ${code} transmitted with encrypted FRE 902(14) receipt to agency desk.`);
+      appendMsg('AEGIS BOT', `📂 Reopened delivered file <strong>${code}</strong> in Workspace for supplemental audit.`);
     }
 
     function adminAction(action) {
       alert(`⚙️ ADMIN DIRECTIVE EXECUTED: ${action}\nAll operator sessions authenticated. Zero memory corruption.`);
     }
 
-    // 3. FULL SCREEN TOGGLE
+    // Full Screen Toggle
     function toggleFullScreen() {
       const btn = document.getElementById('btn-fullscreen');
       if (!document.fullscreenElement) {
@@ -1035,16 +1291,14 @@
 
     document.addEventListener('fullscreenchange', () => {
       const btn = document.getElementById('btn-fullscreen');
-      if (btn) {
-        btn.innerHTML = document.fullscreenElement ? '⛶ EXIT FULL SCREEN' : '⛶ FULL SCREEN';
-      }
+      if (btn) btn.innerHTML = document.fullscreenElement ? '⛶ EXIT FULL SCREEN' : '⛶ FULL SCREEN';
     });
 
     function popOutVisual() {
       window.open('about:blank', 'AegisVisual', 'width=800,height=600,menubar=no,toolbar=no');
     }
 
-    // 4. OPERATIONAL STEP GATES (1 TO 5)
+    // Step Gates
     const gateRules = {
       1: "GATE 1 ACTIVE: Verify target identity, OFAC SDN status, and nominee shells.",
       2: "GATE 2 ACTIVE: Audit statutory counts (IEEPA, Material Support, Money Laundering) against statutory elements.",
@@ -1061,10 +1315,8 @@
         if (btn) btn.classList.toggle('active', i === gateNum);
         if (sec) sec.classList.toggle('highlighted-gate', i === gateNum);
       }
-      const instr = document.getElementById('gate-instruction-text');
-      if (instr) instr.innerText = gateRules[gateNum];
-      const ind = document.getElementById('dossier-gate-indicator');
-      if (ind) ind.innerText = `STAGE: GATE ${gateNum} VERIFICATION`;
+      document.getElementById('gate-instruction-text').innerText = gateRules[gateNum];
+      document.getElementById('dossier-gate-indicator').innerText = `STAGE: GATE ${gateNum} VERIFICATION`;
 
       const targetSec = document.getElementById(`sec-${gateNum}`);
       if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1072,7 +1324,6 @@
       appendMsg('AEGIS BOT', `Navigated to <strong>Gate ${gateNum}</strong>: ${gateRules[gateNum]}`);
     }
 
-    // 5. POSTURE TOGGLE
     function togglePosture() {
       currentPosture = currentPosture === 'SOLO' ? 'BUREAU' : 'SOLO';
       const ind = document.getElementById('posture-indicator');
@@ -1087,7 +1338,6 @@
       }
     }
 
-    // 6. CHAT & PROMPTS
     function askChip(chipText) {
       appendMsg('OPERATOR', chipText);
       let reply = '';
@@ -1131,50 +1381,20 @@
       }, 300);
     }
 
-    // 7. NEW TARGET ADVANCER
-    function nextTarget() {
-      const targetQueue = [
-        { code: 'SAW-2026-IRN-4820', file: 'FILE-2026-IRN-SDN-093', name: 'Khorasan Dual-Use Centrifuge Shell (Dubai)', amt: '$6,800,000 USD' },
-        { code: 'SAW-2026-IRN-4821', file: 'FILE-2026-IRN-SDN-094', name: 'Caspian Titanium Alloy Ingot Consignment', amt: '$3,150,000 USD' },
-        { code: 'SAW-2026-IRN-4822', file: 'FILE-2026-IRN-SDN-095', name: 'Quds Cyber Command Proxy ASN-58229', amt: '$1,900,000 USD' }
-      ];
-      const pick = targetQueue[Math.floor(Math.random() * targetQueue.length)];
-
-      const targetEl = document.querySelector('#sec-1 .data-row:nth-child(2) .data-val');
-      if (targetEl) targetEl.innerText = pick.name;
-
-      const escrowEl = document.querySelector('#sec-3 .data-row:nth-child(2) .data-val');
-      if (escrowEl) escrowEl.innerText = `${pick.file} Escrow (${pick.amt})`;
-
-      const bannerCode = document.querySelector('.assistant-banner strong');
-      if (bannerCode) bannerCode.innerText = pick.file;
-
-      const sawTag = document.querySelector('.assistant-banner span[style*="color:var(--amber)"]');
-      if (sawTag) sawTag.innerText = pick.code;
-
-      switchPage('workspace');
-      appendMsg('AEGIS BOT', `🎯 <strong>NEXT TARGET INGESTED:</strong> Loaded <code>${pick.file}</code> (${pick.code}) into Desk 1 workspace.`);
-    }
-
-    // 8. SEAL DOSSIER & TAB TO VAULT PAGE
-    function sealDossierAndArchive() {
-      const newCase = {
-        code: `SAW-2026-IRN-${Math.floor(1000 + Math.random() * 9000)}`,
-        target: 'Tehran Industrial Valve Consortium (TIVC)',
-        seizure: 'Intermediary Escrow Acct #9042-DE ($4.2M)',
-        hash: '4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14',
-        date: new Date().toISOString()
-      };
-      sealedCases.push(newCase);
-      const countEl = document.getElementById('archive-count');
-      if (countEl) countEl.innerText = sealedCases.length;
-
-      appendMsg('AEGIS BOT', `🔒 <strong>DOSSIER SEALED UNDER FRE 902(14).</strong> Root stamped and saved to <code>data\\aegis-vault\\sealed-records\\</code>. Tabbing to Archive Vault.`);
-      switchPage('vault');
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      renderVaultPage();
+      // Initialize with Seed Target in Dispatch
+      dispatchQueue.push({
+        code: 'SAW-2026-IRN-4819',
+        file: 'FILE-2026-IRN-SDN-092',
+        target: 'Tehran Industrial Valve Consortium (TIVC)',
+        escrow: 'Intermediary Escrow Acct #9042-DE ($4,200,000.00 USD)',
+        dest: 'State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture',
+        hash: '4a8f90214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c19984ee14',
+        sealedAt: new Date().toISOString(),
+        status: 'QUEUED_FOR_DISPATCH'
+      });
+      updateBadges();
+      loadTargetData(currentTarget);
     });
   </script>
 </body>
