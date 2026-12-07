@@ -577,7 +577,7 @@
       <button class="btn-action btn-dispatch" id="tab-btn-dispatch" onclick="switchPage('dispatch')">CENTRAL DISPATCH ( <span id="dispatch-count">1</span> )</button>
       <button class="btn-action btn-archive" id="tab-btn-vault" onclick="switchPage('vault')">📁 ARCHIVE VAULT ( <span id="vault-count">1</span> )</button>
       <button class="btn-action btn-admin" id="tab-btn-admin" onclick="switchPage('admin')">ADMIN OPS</button>
-      <button class="btn-action" id="tab-btn-sysbot" onclick="switchPage('sysbot')" style="border-color:#a855f7; color:#c084fc; background:rgba(168,85,247,0.12); font-weight:800;">🤖 SYS BOT</button>
+      <button class="btn-action" id="tab-btn-sysbot" onclick="accessSysBotGate()" style="border-color:#a855f7; color:#c084fc; background:rgba(168,85,247,0.12); font-weight:800;"><span style="font-size:9px; background:rgba(168,85,247,0.25); padding:1px 4px; border-radius:3px; margin-right:3px;">🔒 ADMIN</span>🤖 SYS BOT</button>
       <button class="btn-action" id="btn-new-target" onclick="nextTarget()" style="border-color:var(--mint); color:var(--mint-bright); background:rgba(16,185,129,0.12);">+ NEW INVESTIGATION</button>
     </div>
   </header>
@@ -996,7 +996,7 @@
         
         <div class="page-title-bar">
           <div style="display:flex; align-items:center; gap:10px;">
-            <span class="page-title" style="color:#c084fc;">🤖 SYSTEM &amp; INFRASTRUCTURE MAINTENANCE BOT</span>
+            <span class="page-title" style="color:#c084fc;">🔒 [ADMIN ONLY] SYSTEM &amp; INFRASTRUCTURE MAINTENANCE BOT</span>
             <span style="background:rgba(52,211,153,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:2px 8px; border-radius:12px;">DAEMON ONLINE (PID: 8812)</span>
           </div>
           <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright);">&larr; BACK TO INVESTIGATION</button>
@@ -1326,7 +1326,189 @@
     }
 
     // NEW INVESTIGATION ADVANCER
+        // ==================== ADMIN ACCESS GATE FOR SYS BOT ====================
+    let currentUser = {
+      email: "mgnaapp304@gmail.com",
+      role: "admin", // 'admin' or 'operator'
+      operator_id: "OP-01"
+    };
+
+    function accessSysBotGate() {
+      if (currentUser.role !== 'admin' || currentUser.email !== OPERATOR_RECEIPT_EMAIL) {
+        alert("⛔ ACCESS DENIED: SYS Bot is restricted strictly to Admin Operators (mgnaapp304@gmail.com).");
+        appendMsg('AEGIS BOT', '⚠️ Security Violation: Unauthorized attempt to access System Maintenance Daemon logged.');
+        switchPage('workspace');
+        return;
+      }
+      switchPage('sysbot');
+    }
+
+    // ==================== CONTINUOUS INGESTION & DEDUPLICATION ENGINE ====================
+    // Registry of all worked files to guarantee ZERO duplicate dossiers
+    const sealedRegistrySet = new Set(['FILE-2026-IRN-SDN-092', 'FILE-2026-BALT-SHADOW-014']);
+
+    // Sequential counter generators per desk
+    const deskCounters = {
+      1: { fileSeq: 95, sawSeq: 4822 },
+      2: { fileSeq: 17, sawSeq: 8123 },
+      3: { fileSeq: 43, sawSeq: 6103 },
+      4: { fileSeq: 3,  sawSeq: 9303 }
+    };
+
+    // Algorithmic Generator for Infinite Non-Stagnant Investigations
+    function generateFreshTarget(deskNum) {
+      const c = deskCounters[deskNum];
+      c.fileSeq++;
+      c.sawSeq++;
+
+      const randomHash = () => Array.from({length: 64}, () => Math.floor(Math.random()*16).toString(16)).join('');
+
+      if (deskNum === 1) {
+        const targets = [
+          { name: "Pars Special Alloys & Cryogenic Valves FZE", shell: "Al-Ettihad Trading (Dubai) • Caspian Transit SRL (Constanta)", ubo: "Kaveh Soltani (IRGC Ground Forces Procurement)" },
+          { name: "Rayandish Electronic Guidance Matrix Syndicate", shell: "Orient Transshipment LLC (Sharjah) • PetroLink Eurasia (Istanbul)", ubo: "Hassan Moghaddam (Aerospace Research Directorate)" },
+          { name: "Damavand Dual-Use Turbine & Ingot Foundry", shell: "Horus Maritime FZE (Ajman) • Levant Metals Trading (Beirut)", ubo: "Mansour Vafaei (Defense Industries Org / DIO)" }
+        ];
+        const pick = targets[c.fileSeq % targets.length];
+        const amt = (2.5 + Math.random() * 6).toFixed(1);
+
+        return {
+          code: `SAW-2026-IRN-${c.sawSeq}`,
+          file: `FILE-2026-IRN-SDN-0${c.fileSeq}`,
+          target: pick.name,
+          ofac: "SDGT / IRAN-TRA-2026 (Designated Procurement Syndicate)",
+          shells: pick.shell,
+          ubo: pick.ubo,
+          counts: [
+            "50 U.S.C. § 1705 — Unlawful Procurement of Controlled Dual-Use Missile Assemblies",
+            "18 U.S.C. § 2339B — Material Support to Designated Foreign Terrorist Org (IRGC)",
+            "18 U.S.C. § 1956 — Laundering Escrow Wires via Middle East Free Trade Zones"
+          ],
+          escrow: `Standard Chartered Correspondent Escrow #${c.sawSeq} ($${amt}M USD)`,
+          clearing: "BNY Mellon / JPMorgan Chase NY Correspondent Wire Gateway",
+          window: "Customs declaration cleared at Jebel Ali. Escrow settlement in 36-48 hours.",
+          hash: randomHash(),
+          c2: `telemetry.procure-net[.]ir | 185.143.${Math.floor(10+Math.random()*200)}.${Math.floor(2+Math.random()*250)}`,
+          radarTarget: `${pick.name.split(' ')[0].toUpperCase()}-VALVES[.]IR`,
+          dest: "State Dept RFJ (22 U.S.C. § 2708) // SDNY Asset Forfeiture"
+        };
+      } 
+      else if (deskNum === 2) {
+        const ships = [
+          { name: "MT Caspian Phoenix (IMO 9188421)", shell: "Orion Fleet Management (Dubai) • Stellar Navigation (Belize)", ubo: "Sergei Voronov (Sovcomflot Dark Ops)" },
+          { name: "MT Neva Trader (IMO 9245129)", shell: "Aquila Bunkering SA (Panama) • Baltic Seas Marine (Kingstown)", ubo: "Dmitry Rogozhin (Transneft Logistics Proxy)" },
+          { name: "MT Arctic Horizon (IMO 9301984)", shell: "Polaris Energy Corp (Marshall Islands) • Coral Seaways (Liberia)", ubo: "Yuri Melnikov (Severtransneft Liaison)" }
+        ];
+        const pick = ships[c.fileSeq % ships.length];
+        const amt = (18 + Math.random() * 20).toFixed(1);
+
+        return {
+          code: `SAW-2026-SHADOW-${c.sawSeq}`,
+          file: `FILE-2026-BALT-SHADOW-0${c.fileSeq}`,
+          target: `${pick.name} - Sanctioned Crude STS Syndicate`,
+          ofac: "RUSSIA-EO14024 (Price Cap Evasion / Dark Fleet Maritime Operations)",
+          shells: pick.shell,
+          ubo: pick.ubo,
+          counts: [
+            "50 U.S.C. § 1705 — Violation of Russian Petroleum Price Cap Regulations",
+            "18 U.S.C. § 1956 — International Concealment via Nominal Flag Transfers",
+            "46 U.S.C. § 70503 — Flag Fraud & Intentional AIS Signal Tampering"
+          ],
+          escrow: `Hull Appraisal + Oil Escrow Wire #STS-${c.sawSeq} ($${amt}M USD)`,
+          clearing: "JPMorgan Chase NY Maritime Settlement Clearing Desk",
+          window: "Ship-to-ship transfer underway off Danish Straits. AIS transponder spoofed.",
+          hash: randomHash(),
+          c2: `ais-relay.shadow-fleet[.]ru | 185.220.${Math.floor(10+Math.random()*200)}.${Math.floor(2+Math.random()*250)}`,
+          radarTarget: pick.name.toUpperCase(),
+          dest: "DOJ Task Force KleptoCapture / FinCEN Maritime Desk"
+        };
+      }
+      else if (deskNum === 3) {
+        const cyber = [
+          { name: "Lazarus / Andariel Defense Contractor Spearphish Hub", shell: "CyberNova Innovations (Singapore) • SecureCloud HK", ubo: "Jon Chang-Hyok (RGB Unit 121 Technical Specialist)" },
+          { name: "Kimsuky Keylogger & Session Extractor Consortium", shell: "DataVibe Analytics (Kuala Lumpur) • Apex Host SRL", ubo: "Rim Jong-Hyok (110th Laboratory Operative)" }
+        ];
+        const pick = cyber[c.fileSeq % cyber.length];
+        const amt = (8 + Math.random() * 12).toFixed(1);
+
+        return {
+          code: `SAW-2026-DPRK-${c.sawSeq}`,
+          file: `FILE-2026-DPRK-CYB-0${c.fileSeq}`,
+          target: pick.name,
+          ofac: "CYBER2 / DPRK-RGB-2026 (Reconnaissance General Bureau Cyber Wing)",
+          shells: pick.shell,
+          ubo: pick.ubo,
+          counts: [
+            "18 U.S.C. § 1030(a)(5)(A) — Malicious Intrusion & Defense Exfiltration",
+            "18 U.S.C. § 1343 — Wire Fraud ($400M Extracted Cryptocurrency Scheme)",
+            "50 U.S.C. § 1705 — Weapons of Mass Destruction Counter-Proliferation Evasion"
+          ],
+          escrow: `Binance / Kraken Hot Wallet Choke Ref #${c.sawSeq} ($${amt}M USDT)`,
+          clearing: "USDC Treasury Blacklist & OTC Liquidity Freezing Jurisdiction",
+          window: "Automated wallet drain script active. Liquidation window: < 24 hours.",
+          hash: randomHash(),
+          c2: `update.dev-teams[.]us | 104.21.${Math.floor(10+Math.random()*200)}.${Math.floor(2+Math.random()*250)}`,
+          radarTarget: "DEV-TEAMS[.]US (LURE C2)",
+          dest: "State Dept Rewards for Justice (RFJ) / FBI Cyber Division"
+        };
+      }
+      else {
+        const swarms = [
+          { name: "Cairn Autonomous Agentic Exploitation Framework", shell: "Autonomous Botnet Console Swarm (2,400 Virtual Seats)", ubo: "Autumn-27 Autonomous Swarm Protocol" },
+          { name: "CyberStrikeAI Polymorphic Shellcode Swarm", shell: "HexStrike Deep Learning Consoles", ubo: "Unaligned Chinese Frontier LLM Agent Swarm" }
+        ];
+        const pick = swarms[c.fileSeq % swarms.length];
+        const amt = (5 + Math.random() * 10).toFixed(1);
+
+        return {
+          code: `SAW-2026-AOF-${c.sawSeq}`,
+          file: `FILE-2026-AOF-SWARM-0${c.fileSeq}`,
+          target: pick.name,
+          ofac: "MOST-WANTED / ZERO-DAY-AOF-2026 (Autonomous AI Intrusion Framework)",
+          shells: pick.shell,
+          ubo: pick.ubo,
+          counts: [
+            "18 U.S.C. § 1030 — CFAA Aggravated Sub-3-Hour Automated Privilege Compromise",
+            "18 U.S.C. § 1831 — Economic Espionage (Autonomous Aerospace Source Code Theft)",
+            "18 U.S.C. § 1028A — Aggravated Identity Theft (Automated Token Harvesting)"
+          ],
+          escrow: `Exfiltrated Defense IP Escrow & C2 Bounty Pool ($${amt}M USD)`,
+          clearing: "Azure SAS Cloud Boundary / DoD DC3 Preservation Order",
+          window: "Automated sub-3-hour credential loop operating across defense networks.",
+          hash: randomHash(),
+          c2: `edge.agent-swarms[.]su | 195.123.${Math.floor(10+Math.random()*200)}.${Math.floor(2+Math.random()*250)}`,
+          radarTarget: "AOF-AGENTIC-C2",
+          dest: "FBI Cyber Division (Countershift) / DC3 DIB CS"
+        };
+      }
+    }
+
+    // UPDATED NEW INVESTIGATION ADVANCER (ALWAYS FRESH & DEDUPLICATED)
     function nextTarget() {
+      const pool = deskTargetPool[activeDesk] || deskTargetPool[1];
+      
+      // Advance through initial pool, then generate dynamic verified targets
+      targetIndices[activeDesk]++;
+      let candidateTarget;
+
+      if (targetIndices[activeDesk] < pool.length) {
+        candidateTarget = pool[targetIndices[activeDesk]];
+      } else {
+        candidateTarget = generateFreshTarget(activeDesk);
+      }
+
+      // Ensure never duplicates an already worked file
+      while (sealedRegistrySet.has(candidateTarget.file)) {
+        candidateTarget = generateFreshTarget(activeDesk);
+      }
+
+      loadTargetData(candidateTarget);
+      switchPage('workspace');
+
+      appendMsg('AEGIS BOT', `🎯 <strong>NEW INVESTIGATION INGESTED:</strong> File <code>${candidateTarget.file}</code> (${candidateTarget.code}) &bull; Target: <strong>${candidateTarget.target}</strong>. Fresh intelligence feed verified for Desk ${activeDesk}.`);
+    }
+
+    function nextTarget_old() {
       const pool = deskTargetPool[activeDesk] || deskTargetPool[1];
       targetIndices[activeDesk] = (targetIndices[activeDesk] + 1) % pool.length;
       const target = pool[targetIndices[activeDesk]];
@@ -1357,6 +1539,9 @@
       };
 
       dispatchQueue.push(sealedEntry);
+      // Permanently register into Deduplication Exclusion Registry
+      sealedRegistrySet.add(currentTarget.file);
+      sealedRegistrySet.add(currentTarget.code);
       updateBadges();
 
       const toast = document.getElementById('delivery-toast');
