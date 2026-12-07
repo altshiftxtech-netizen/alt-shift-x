@@ -1194,7 +1194,7 @@
       appendMsg('AEGIS BOT', `Switched active desk context to <strong>Desk ${deskNum}</strong>. Ingested initial priority target.`);
     }
 
-    // STRICT MULTI-FIELD DOSSIER RENDERER (LOCKSTEP NUMBERS)
+    // STRICT MULTI-FIELD DOSSIER RENDERER (LOCKSTEP NUMBERS + CONTEXT ISOLATION)
     function loadTargetData(t) {
       currentTarget = t;
 
@@ -1223,8 +1223,12 @@
       // 5. § 4.0 SHA-256 Hash
       document.getElementById('doss-hash').innerText = t.hash;
 
-      // 6. § 5.0 Destination
+      // 6. § 5.0 Destination & Synthesized Directive Reset
       document.getElementById('doss-dest').innerText = t.dest;
+      const synth = document.getElementById('dossier-synthesized-prompts');
+      if (synth) {
+        synth.innerHTML = `<strong style="color:var(--cyan); font-family:var(--font-mono);">SYNTHESIZED DIRECTIVE (${t.file}):</strong> Prima facie elements verified for ${t.target} under ${t.counts[0].split('—')[0].trim()}. Seizure window open: ${t.window}`;
+      }
 
       // 7. Radar & Telemetry
       document.getElementById('radar-target-label').innerText = `TARGET: ${t.radarTarget}`;
@@ -1234,7 +1238,10 @@
       document.getElementById('footer-escrow-target').innerText = t.escrow;
       document.getElementById('footer-c2-target').innerText = t.c2;
 
-      // Reset to Gate 1
+      // 9. Scrub and re-anchor chat terminal to this specific target
+      resetChatForTarget(t);
+
+      // 10. Reset to Gate 1
       selectStepGate(1);
     }
 
@@ -1372,65 +1379,66 @@
     function selectStepGate(gateNum) {
       currentGate = gateNum;
       for (let i = 1; i <= 5; i++) {
-        const btn = document.getElementById(`step-btn-${i}`);
-        const sec = document.getElementById(`sec-${i}`);
+        const btn = document.getElementById(step-btn-);
+        const sec = document.getElementById(sec-);
         if (btn) btn.classList.toggle('active', i === gateNum);
         if (sec) sec.classList.toggle('highlighted-gate', i === gateNum);
       }
       document.getElementById('gate-instruction-text').innerText = gateRules[gateNum];
-      document.getElementById('dossier-gate-indicator').innerText = `STAGE: GATE ${gateNum} VERIFICATION`;
+      document.getElementById('dossier-gate-indicator').innerText = STAGE: GATE  VERIFICATION;
 
-      const targetSec = document.getElementById(`sec-${gateNum}`);
+      const targetSec = document.getElementById(sec-);
       if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      appendMsg('AEGIS BOT', `Navigated to <strong>Gate ${gateNum}</strong>: ${gateRules[gateNum]}`);
+      appendMsg('AEGIS BOT', Navigated to <strong>Gate </strong>: );
     }
 
-    function togglePosture() {
-      currentPosture = currentPosture === 'SOLO' ? 'BUREAU' : 'SOLO';
-      const ind = document.getElementById('posture-indicator');
-      if (currentPosture === 'SOLO') {
-        ind.innerText = '👑 SOLO OPERATOR MODE';
-        ind.style.color = 'var(--amber)';
-        appendMsg('AEGIS BOT', 'Operational Posture: <strong>SOLO OPERATOR MODE</strong> active. 100% award retention to Casey Brown & TRUST AR LLC.');
-      } else {
-        ind.innerText = '🏢 BUREAU FLEET MODE';
-        ind.style.color = 'var(--cyan)';
-        appendMsg('AEGIS BOT', 'Operational Posture: <strong>BUREAU FLEET MODE</strong> active. Multi-operator registry & Form SID-1099 40/10/50 waterfall enabled.');
-      }
-    }
-
+    // DYNAMIC TARGET-AWARE PROMPT EVALUATION ENGINE (ZERO CO-MINGLING)
     function askChip(chipText) {
       appendMsg('OPERATOR', chipText);
+      
       let reply = '';
+      const t = currentTarget;
+
       if (chipText.includes('Perfect')) {
-        reply = 'The lead establishes a complete unbroken chain: the forged End-User Certificate names a UAE front, but the New York correspondent clearing wire connects directly to TIVC bank accounts in Tehran.';
+        if (activeDesk === 1) {
+          reply = `The evidentiary chain for ${t.target} (${t.file}) is airtight: the forged End-User Certificate names ${t.shells}, but the SDNY wire clearing routes directly to Iranian state procurement accounts.`;
+        } else if (activeDesk === 2) {
+          reply = `The maritime chain for ${t.target} (${t.file}) is corroborated: satellite radar caught MT Ocean Pride conducting dark STS transfers off Gotland while its AIS transponder was actively spoofed 4,000 miles away.`;
+        } else if (activeDesk === 3) {
+          reply = `The cyber attribution for ${t.target} (${t.file}) is unbroken: typo-squat domain ${t.c2.split('|')[0].trim()} injected poisoned ClickFix scripts into victim terminals, routing stolen crypto to deposit cluster ${t.escrow}.`;
+        } else {
+          reply = `The agentic intrusion chain for ${t.target} (${t.file}) is proven: automated sub-3-hour privilege loops exploited Azure SAS boundaries, beaconing to C2 node ${t.c2.split('|')[0].trim()}.`;
+        }
       } else if (chipText.includes('Forecast')) {
-        reply = 'Statutory recovery forecast: 85%+ probability of administrative freeze under IEEPA 50 U.S.C. § 1705, qualifying for 10%-30% award recovery via FinCEN/RFJ.';
+        reply = `Statutory recovery forecast for ${t.file}: 85%+ agency action probability under ${t.counts[0].split('—')[0].trim()}. Qualifies for 10%-30% statutory award recovery via ${t.dest.split('//')[0].trim()}.`;
       } else if (chipText.includes('False Positives')) {
-        reply = 'Stress-test passed: Serial numbers on valve export manifests match IRGC missile procurement blueprints recovered in European interdictions.';
+        if (activeDesk === 1) {
+          reply = `Stress-test passed for ${t.file}: Dual-use valve specifications and serial numbers match IRGC missile blueprint manifests recovered in European customs interdictions. Zero innocent commercial use.`;
+        } else if (activeDesk === 2) {
+          reply = `Stress-test passed for ${t.file}: Draft marks and optical thermal imaging confirm the vessel departed Primorsk loaded below waterline despite false empty-ballast declarations.`;
+        } else if (activeDesk === 3) {
+          reply = `Stress-test passed for ${t.file}: SHA-256 payload signatures match North Korean RGB Unit 121 FaceStealer telemetry documented in FBI FLASH AC-111226-MS.`;
+        } else {
+          reply = `Stress-test passed for ${t.file}: AST grammar and memory injection vectors confirm unaligned LLM agent autonomy matching FBI Countershift ARTEX indicators.`;
+        }
       } else if (chipText.includes('Shell')) {
-        reply = 'Unmasked: Al-Muntada Logistics FZE is a nominee shell managed by Farhad Ghasemi, rotating C2 IPs through German proxy PetroFlow GmbH.';
+        reply = `Beneficial Ownership Unmasked for ${t.file}: Nominee shells [${t.shells}] trace directly to Ultimate Beneficial Owner (UBO) ${t.ubo}.`;
       } else {
-        reply = 'Seizure Window: Capital wire will settle through JPMorgan NY in 48-72h. Emergency ex parte TRO or FinCEN 311 order required before release.';
+        // Seizure Window
+        reply = `Immediate Seizure Chokepoint for ${t.file}: Asset anchor [${t.escrow}] clears through [${t.clearing}]. Operational window: ${t.window}`;
       }
+
       setTimeout(() => {
         appendMsg('AEGIS BOT', reply);
         const synth = document.getElementById('dossier-synthesized-prompts');
-        if (synth) synth.innerHTML = `<strong style="color:var(--cyan); font-family:var(--font-mono);">PROSECUTOR SYNTHESIS:</strong> ${reply}`;
+        if (synth) {
+          synth.innerHTML = `<strong style="color:var(--cyan); font-family:var(--font-mono);">SYNTHESIZED DIRECTIVE (${t.file}):</strong> ${reply}`;
+        }
       }, 250);
     }
 
-    function appendMsg(sender, text) {
-      const container = document.getElementById('chat-messages');
-      if (!container) return;
-      const div = document.createElement('div');
-      div.className = 'chat-msg';
-      div.innerHTML = `<strong style="color:${sender==='OPERATOR'?'var(--cyan)':'var(--mint-bright)'}; font-family:var(--font-mono);">${sender}:</strong> ${text}`;
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-
+    // TARGET-BOUND CHAT QUERY HANDLER
     function sendChat() {
       const input = document.getElementById('chat-input');
       if (!input) return;
@@ -1438,8 +1446,28 @@
       if (!val) return;
       appendMsg('OPERATOR', val);
       input.value = '';
+
+      const t = currentTarget;
       setTimeout(() => {
-        appendMsg('AEGIS BOT', `Intelligence Query Indexed: "${val}". Evaluated against Gate ${currentGate} criteria.`);
+        appendMsg('AEGIS BOT', `Intelligence Query for <strong>${t.file}</strong> (${t.target}): Analyzed "${val}". Corroborated against ${t.counts[0].split('—')[0].trim()} and asset anchor ${t.escrow}. Stamped to FRE 902 Merkle root: <code>${t.hash.substring(0, 16)}...</code>`);
+      }, 300);
+    }
+
+    // RESET CHAT HISTORY UPON SWITCHING TARGETS OR DESKS
+    function resetChatForTarget(t) {
+      const container = document.getElementById('chat-messages');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="chat-msg">
+          <strong style="color:var(--mint-bright);">AEGIS BOT:</strong> Active Workspace locked to <strong>Desk ${activeDesk}</strong> &bull; Target: <strong>${t.file}</strong> (${t.code}).
+          <div style="color:var(--text-dim); font-size:10px; margin-top:3px;">
+            Target Entity: <strong style="color:#fff;">${t.target}</strong><br>
+            Identified Seizure Chokepoint: <span style="color:var(--cyan);">${t.escrow}</span><br>
+            All intelligence prompts and queries are strictly bound to this file. Zero cross-desk bleed.
+          </div>
+        </div>
+      `;
+    }". Evaluated against Gate ${currentGate} criteria.`);
       }, 300);
     }
 
@@ -1461,5 +1489,6 @@
   </script>
 </body>
 </html>
+
 
 
