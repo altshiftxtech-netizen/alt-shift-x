@@ -940,7 +940,9 @@
     ];
 
     // MULTI-TARGET POOL PER DESK (STRICT FILE + CODE INCREMENTS)
+        // 4 COMPLETELY DISTINCT TARGET POOLS (ZERO CROSS-DESK CONTAMINATION)
     const deskTargetPool = {
+      // ==================== DESK 1: IRAN DUAL-USE VALVE FLOW ($10M RFJ) ====================
       1: [
         {
           code: 'SAW-2026-IRN-4819', file: 'FILE-2026-IRN-SDN-092',
@@ -1000,25 +1002,149 @@
           dest: 'DOJ National Security Division / SDNY Asset Forfeiture'
         }
       ],
+
+      // ==================== DESK 2: BALTIC SHADOW FLEET (DOJ FORFEITURE) ====================
       2: [
+        {
+          code: 'SAW-2026-SHADOW-8120', file: 'FILE-2026-BALT-SHADOW-014',
+          target: 'Baltic Crude Transshipment STS (IMO 9283746 - MT Ocean Pride)',
+          ofac: 'RUSSIA-EO14024 (Price Cap Evasion / Deceptive Maritime Shipping)',
+          shells: 'Sun Ship Management FZE (Dubai) • Alva Navigation SA (Marshall Islands)',
+          ubo: 'Viktor Artemov (Sovcomflot Proxy / Dark Fleet Orchestrator)',
+          counts: [
+            '50 U.S.C. § 1705 — Evasion of Russian Crude Price Cap Sanctions ($60/bbl limit)',
+            '18 U.S.C. § 1956 — Laundering Illicit Oil Proceeds through Swiss Commodity Desk',
+            '46 U.S.C. § 70503 — Maritime Fraud / Automatic Identification System (AIS) Spoofing'
+          ],
+          escrow: 'Vessel Hull Valuation + Escrow Wire #STS-091 ($28,500,000.00 USD)',
+          clearing: 'JPMorgan Chase NY Maritime Clearing Desk',
+          window: 'STS transfer active off Gotland Island. AIS spoofed to Gulf of Guinea.',
+          hash: '7f9a810c34e287a192b0c3419082acde448810992384a1002938472910471928',
+          c2: 'ais-relay.shadow-maritime[.]net | 149.202.88.19',
+          radarTarget: 'MT OCEAN PRIDE (IMO 9283746)',
+          dest: 'DOJ Task Force KleptoCapture / FinCEN Maritime Desk'
+        },
         {
           code: 'SAW-2026-SHADOW-8121', file: 'FILE-2026-BALT-SHADOW-015',
           target: 'Volga-Don Dark Fleet Transshipment Cluster (IMO 9314488 - MT North Star)',
-          ofac: 'RUSSIA-EO14024 (Dark STS Ship-to-Ship Oil Transfer Syndicate)',
+          ofac: 'RUSSIA-EO14024 (Dark STS Ship-to-Ship Petroleum Syndicate)',
           shells: 'Alva Maritime FZE (Fujairah) • Bellatrix Shipping SA (Panama)',
           ubo: 'Alexei Gusev (Rosneft Sovereign Proxy)',
           counts: [
-            '50 U.S.C. § 1705 — Russian Crude Price Cap Sanctions Evasion',
-            '18 U.S.C. § 1956 — Laundering Oil Proceeds via Swiss Commodities Conduit',
-            '46 U.S.C. § 70503 — Flag Fraud & Automatic Identification System Spoofing'
+            '50 U.S.C. § 1705 — Evasion of G7 Petroleum Transport Regulations',
+            '18 U.S.C. § 1956 — International Concealment via Flag-Hopping Shells',
+            '18 U.S.C. § 1001 — Falsified Bills of Lading & Petroleum Origin Certificates'
           ],
           escrow: 'Vessel Hull Valuation + Escrow Wire #STS-094 ($32,400,000.00 USD)',
           clearing: 'JPMorgan Chase NY Maritime Clearing Desk',
-          window: 'STS transfer ongoing in international waters off Gulf of Finland.',
+          window: 'Dark STS transfer in progress in international waters off Gulf of Finland.',
           hash: '9a8f21014c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c199841288',
           c2: 'relay.volga-shipping[.]ru | 185.220.101.5',
           radarTarget: 'MT NORTH STAR (IMO 9314488)',
-          dest: 'DOJ Task Force KleptoCapture / FinCEN Maritime Desk'
+          dest: 'DOJ Task Force KleptoCapture / SDNY In Rem Forfeiture'
+        },
+        {
+          code: 'SAW-2026-SHADOW-8122', file: 'FILE-2026-BALT-SHADOW-016',
+          target: 'Nordic Bunkering & Deceptive Flag Sieve (IMO 9182390 - MT Baltic Sovereign)',
+          ofac: 'RUSSIA-EO14024 (Sanctioned Bunkering & Crude Re-labeling)',
+          shells: 'Nordic Fuel Trading AS (Tallinn) • Coral Marine Ventures LLC (Kingstown)',
+          ubo: 'Igor Matveev (Transneft Logistics Director)',
+          counts: [
+            '50 U.S.C. § 1705 — Willful Violations of Sovereign Energy Sanctions',
+            '18 U.S.C. § 1957 — Commercial Wire Transactions in Forfeitable Russian Oil',
+            '33 U.S.C. § 1221 — Ports and Waterways Safety Act Violation (Deceptive AIS Transponders)'
+          ],
+          escrow: 'Nordea Bank Oslo Escrow Ref #BLT-220 ($19,800,000.00 USD)',
+          clearing: 'Citibank N.A. NY Energy Settlement Desk',
+          window: 'Bunkering operation anchored near Bornholm. Discharge window 36h.',
+          hash: '6d190214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998444109',
+          c2: 'satcomm.nordic-marine[.]is | 95.143.192.8',
+          radarTarget: 'MT BALTIC SOVEREIGN (IMO 9182390)',
+          dest: 'DOJ KleptoCapture / U.S. Coast Guard Legal Division'
+        }
+      ],
+
+      // ==================== DESK 3: DPRK FACESTEALER $400M SCHEME ($25M RFJ) ====================
+      3: [
+        {
+          code: 'SAW-2026-DPRK-6101', file: 'FILE-2026-DPRK-CYB-041',
+          target: 'Sapphire Sleet / BlueNoroff Video Lure Infrastructure',
+          ofac: 'CYBER2 / DPRK-RGB-2025 (Reconnaissance General Bureau Cyber Wing)',
+          shells: 'SoftPulse Interactive Ltd (Singapore) • CloudVibe Technologies (Hong Kong)',
+          ubo: 'Kim Il-Hyok (RGB Unit 121 / 110th Laboratory Operative)',
+          counts: [
+            '18 U.S.C. § 1030(a)(5)(A) — Computer Fraud and Abuse Act (CFAA) Malicious Intrusion',
+            '18 U.S.C. § 1343 — Wire Fraud ($400M Unlawful Crypto-Asset Extraction)',
+            '50 U.S.C. § 1705 — Evasion of WMD Counter-Proliferation Sanctions'
+          ],
+          escrow: 'Binance / OKX Deposit Choke Cluster ($14,200,000.00 USDT/BTC)',
+          clearing: 'USD/USDT OTC Desks routed through San Francisco / Cayman CEX bridge',
+          window: 'Automated script sweep scheduled from dormant cold wallet within 24h.',
+          hash: '1b890214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998499014',
+          c2: 'uu01webzoom[.]us | 104.21.54.219 (Cloudflare TypoSquat)',
+          radarTarget: 'UU01WEBZOOM[.]US (LURE C2)',
+          dest: 'State Dept Rewards for Justice (RFJ) / FBI Cyber Division'
+        },
+        {
+          code: 'SAW-2026-DPRK-6102', file: 'FILE-2026-DPRK-CYB-042',
+          target: 'Lazarus UNC1069 Open-Source Supply Chain Poisoning Desk',
+          ofac: 'CYBER2 / DPRK-LAZ-2026 (State-Sponsored Weaponized Software Inject)',
+          shells: 'DevCore OpenSource Collective (Vilnius) • NexusJS Maintainer Proxy',
+          ubo: 'Pak Jin-Hyok (DPRK State Hack Consortium)',
+          counts: [
+            '18 U.S.C. § 1030 — Unauthorized Access to Protected Critical Developer Infrastructure',
+            '18 U.S.C. § 2332b — Acts of Terrorism Transcending National Boundaries',
+            '18 U.S.C. § 1956 — Laundering Heist Proceeds via Tornado Cash Relayers'
+          ],
+          escrow: 'Arbitrum Bridge Liquidity Pool Vault ($9,600,000.00 USD Equivalent)',
+          clearing: 'Circle USDC Centralized Blacklist Freeze Target',
+          window: 'Malicious npm package release triggered; token harvest active right now.',
+          hash: '3e440214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998488102',
+          c2: 'registry.npm-telemetry[.]com | 172.67.182.11',
+          radarTarget: 'NPM-POISON-C2.NET',
+          dest: 'FBI Cyber Division / CISA CVD Whistleblower Hotline'
+        }
+      ],
+
+      // ==================== DESK 4: FBI CYBER & AUTONOMOUS AOF SWARMS (MOST WANTED) ====================
+      4: [
+        {
+          code: 'SAW-2026-AOF-9301', file: 'FILE-2026-AOF-SWARM-001',
+          target: 'ARTEX Weaponized Agentic Autonomous Penetration Cluster',
+          ofac: 'MOST-WANTED / CYBER-AOF-2026 (Uncensored Autonomous LLM Exploitation)',
+          shells: 'Autumn-27 Autonomous Console Swarm (1,600+ Active Virtual Nodes)',
+          ubo: 'Zheng Wei / "Autumn-27" (DeepSeek/GLM Unaligned Agent Architect)',
+          counts: [
+            '18 U.S.C. § 1030(a)(2) — CFAA Aggravated Sub-3-Hour Privilege Escalation',
+            '18 U.S.C. § 1831 — Economic Espionage Act (Theft of Defense Trade Secrets)',
+            '18 U.S.C. § 1028A — Aggravated Identity Theft (Automated AD LAPS & SAS Harvesting)'
+          ],
+          escrow: 'Stolen Enterprise IP Escrow & Monero C2 Fee Pool ($7,400,000.00 USD)',
+          clearing: 'U.S. Azure Cloud Infrastructure / SAS Token Boundary Preservation',
+          window: 'Automated 3-hour privilege compromise loop running across 40 US DoD targets.',
+          hash: '55df0214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998477123',
+          c2: 'c2.artex-agent[.]su | 195.123.244.60',
+          radarTarget: 'ARTEX-C2-SWARM (1600 NODES)',
+          dest: 'FBI Cyber Division (Director Leatherman Countershift) / DC3 DIB CS'
+        },
+        {
+          code: 'SAW-2026-AOF-9302', file: 'FILE-2026-AOF-SWARM-002',
+          target: 'CyberStrikeAI Polymorphic Memory Injector Consortium',
+          ofac: 'MOST-WANTED / ZERO-DAY-SWARM-2026 (Autonomous AST Tarpit Evader)',
+          shells: 'HexStrike Threat Cloud • Cairn Autonomous C2 Relayers',
+          ubo: 'Unknown Sovereign Adversary Actor / AI Offensive Framework Swarm',
+          counts: [
+            '18 U.S.C. § 1030 — Intentional Damage to Protected Computers via Autonomous Payload',
+            '18 U.S.C. § 2511 — Interception of Electronic Communications (Silent Audio/Video Exfil)',
+            '18 U.S.C. § 1956 — Laundering Ransomware Payments through OTC Dark Mixers'
+          ],
+          escrow: 'Mixer Relayer Smart Contract Vault ($11,800,000.00 USD Equivalent)',
+          clearing: 'USDC Treasury Blacklist / Smart Contract Freeze Jurisdiction',
+          window: 'Beacon dwell time < 12 minutes before payload self-deletion. Freeze urgent.',
+          hash: '22ba0214c77b91d2938a0c23fe88419dbb38101a18c8942ea0422c1998466184',
+          c2: 'edge.cyberstrike-ai[.]cc | 94.156.65.112',
+          radarTarget: 'CYBERSTRIKE-AI-C2',
+          dest: 'FBI Countershift Task Force / CISA JCDC Emergency Intake'
         }
       ]
     };
@@ -1335,4 +1461,5 @@
   </script>
 </body>
 </html>
+
 
