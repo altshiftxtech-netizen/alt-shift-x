@@ -606,7 +606,7 @@
 
   <!-- Operational Step Gates -->
   <!-- Operational Pacing Governor Ribbon -->
-  <div style="background:#020b05; border-bottom:1px solid rgba(52,211,153,0.25); padding:4px 12px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+  <div class="pacing-banner-ribbon">
     <div style="display:flex; align-items:center; gap:8px;">
       <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:800; color:var(--mint-bright);">⏱️ OPERATIONAL DISCOVERY PACE:</span>
       <button class="step-chip active" id="pace-surge" onclick="setPacing('SURGE')" style="border-color:var(--amber); color:var(--amber); background:rgba(245,158,11,0.12); font-size:9px; padding:2px 8px;">⚡ HIGH-SURGE (24-48h Freeze)</button>
@@ -1548,39 +1548,35 @@
     }
 
     function openSysBotDrawer(e) {
-      if (e) e.stopPropagation();
-      switchPage('admin');
-      setTimeout(() => {
-        const sysBotEl = document.getElementById('sys-bot-terminal') || document.getElementById('admin-sys-bot-box');
-        if (sysBotEl) {
-          sysBotEl.scrollIntoView({ behavior: 'smooth' });
-          sysBotEl.style.boxShadow = '0 0 25px rgba(232,121,249,0.5)';
-          sysBotEl.style.borderColor = '#e879f9';
-          setTimeout(() => { sysBotEl.style.boxShadow = 'none'; }, 2000);
-        }
-      }, 150);
-      appendMsg('SYS BOT', '🤖 <strong>SYSTEM BOT CONSOLE ACTIVE:</strong> Admin authority verified (Casey Brown / USAF Veteran). Ready for diagnostics, schema rules, or crown parameter updates.');
-    }
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      console.log(">>> [SYS BOT TRIGGERED] Switching to Admin Ops and focusing maintenance bot console...");
 
-    function toggleFullScreen() {
-      const btn = document.getElementById('btn-fullscreen');
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().then(() => {
-          if (btn) btn.innerHTML = '⛶ EXIT FULL SCREEN';
-        }).catch(err => console.warn(err));
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen().then(() => {
-            if (btn) btn.innerHTML = '⛶ FULL SCREEN';
-          });
+      // 1. Switch to admin page first
+      switchPage('admin');
+
+      // 2. Locate and highlight the SYS BOT section
+      setTimeout(() => {
+        const sysBotEl = document.getElementById('sys-bot-terminal') || 
+                         document.querySelector('.admin-section') || 
+                         document.getElementById('page-admin');
+        if (sysBotEl) {
+          sysBotEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          sysBotEl.style.outline = '2px solid #e879f9';
+          sysBotEl.style.boxShadow = '0 0 25px rgba(232,121,249,0.5)';
+          setTimeout(() => { 
+            sysBotEl.style.outline = 'none'; 
+            sysBotEl.style.boxShadow = 'none';
+          }, 2000);
         }
+      }, 100);
+
+      if (typeof appendMsg === 'function') {
+        appendMsg('SYS BOT', '🤖 <strong>SYSTEM BOT ACTIVE:</strong> High-privilege maintenance session confirmed for Casey Brown (USAF Veteran Managing Member). Diagnostics online.');
       }
     }
-
-    document.addEventListener('fullscreenchange', () => {
-      const btn = document.getElementById('btn-fullscreen');
-      if (btn) btn.innerHTML = document.fullscreenElement ? '⛶ EXIT FULL SCREEN' : '⛶ FULL SCREEN';
-    });
 
     function popOutVisual() {
       window.open('about:blank', 'AegisVisual', 'width=800,height=600,menubar=no,toolbar=no');
