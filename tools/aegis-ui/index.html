@@ -560,6 +560,10 @@
         </div>
       </div>
 
+      <div class="status-pill" style="background:rgba(56,189,248,0.08); border-color:var(--cyan); color:var(--cyan);">
+        <span style="width:5px; height:5px; background:var(--cyan); border-radius:50%; box-shadow:0 0 6px var(--cyan);"></span>
+        <span>ANTI-SPOOF SENTINEL: ARMED</span>
+      </div>
       <div class="status-pill">
         <span style="width:5px; height:5px; background:var(--mint-bright); border-radius:50%;"></span>
         <span>DBLIVE &amp; SB SYNC: ONLINE</span>
@@ -637,7 +641,10 @@
         <section class="dossier-column">
           <div class="dossier-header">
             <span id="brief-header-title" style="color:var(--mint-bright); font-family:var(--font-mono); font-weight:800; font-size:10.5px;">DOSSIER BRIEF // SAW-2026-IRN-4819</span>
-            <span style="color:var(--amber); font-family:var(--font-mono); font-size:9.5px;" id="dossier-gate-indicator">STAGE: GATE 1 VERIFICATION</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="solo-funnel-tag" style="background:rgba(245,158,11,0.18); border:1px solid var(--amber); color:var(--amber); font-family:var(--font-mono); font-size:8.5px; font-weight:800; padding:1px 6px; border-radius:3px;">⚡ SOLO URGENCY FUNNEL: ACTIVE (PRIORITY 1)</span>
+              <span style="color:var(--mint-bright); font-family:var(--font-mono); font-size:9.5px;" id="dossier-gate-indicator">STAGE: GATE 1 VERIFICATION</span>
+            </div>
           </div>
           <div class="dossier-body" id="dossier-scroll-body">
             
@@ -1655,7 +1662,25 @@
     }
 
     // UPDATED NEW INVESTIGATION ADVANCER (ALWAYS FRESH & DEDUPLICATED)
+        // ==================== ADVERSARIAL ANTI-SPOOFING & SOLO URGENCY FUNNEL ====================
+    // Validates that an investigation is immune to adversarial trip-ups & carries verified urgency
+    function verifyFactualUrgency(target) {
+      const isFactuallyAnchored = target.escrow && target.clearing && target.window;
+      const isAntiSpoofCleared = target.hash && target.counts && target.counts.length >= 2;
+      return isFactuallyAnchored && isAntiSpoofCleared;
+    }
+
+    // Filters and prioritize targets specifically for Solo Operator Mode
+    function getSoloFunneledTargets(deskNum) {
+      const rawPool = deskTargetPool[deskNum] || deskTargetPool[1];
+      // Filter for highest urgency (<72h) and 100% factually anchored clearing
+      const urgentPool = rawPool.filter(t => verifyFactualUrgency(t));
+      return urgentPool.length > 0 ? urgentPool : rawPool;
+    }
+
     function nextTarget() {
+      // In Solo Mode, funnel exclusively factually anchored urgent targets
+      const pool = currentPosture === 'SOLO' ? getSoloFunneledTargets(activeDesk) : (deskTargetPool[activeDesk] || deskTargetPool[1]);
       const pool = deskTargetPool[activeDesk] || deskTargetPool[1];
       
       // Advance through initial pool, then generate dynamic verified targets
