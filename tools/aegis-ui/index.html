@@ -1435,140 +1435,126 @@
 
     // PAGE SWITCHER
     function switchPage(pageId) {
-      console.log(`[NAV ROUTER] Full-canvas gating to: ${pageId}`);
+      console.log(`>>> [NAV ROUTER GATING] Target: ${pageId}`);
 
-      const ws = document.getElementById('page-workspace');
-      const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
+      try {
+        const ws = document.getElementById('page-workspace');
+        const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
 
-      const subPages = {
-        'dispatch': document.getElementById('page-dispatch'),
-        'vault': document.getElementById('page-vault'),
-        'admin': document.getElementById('page-admin'),
-        'pow': document.getElementById('page-pow')
-      };
-
-      if (pageId === 'workspace') {
-        // HIDE all subpages
-        Object.keys(subPages).forEach(k => {
-          if (subPages[k]) {
-            subPages[k].style.display = 'none';
-            subPages[k].classList.remove('active');
-          }
-        });
-
-        // RESTORE Full Workspace
-        if (ws) {
-          ws.style.display = 'flex';
-          ws.style.visibility = 'visible';
-          ws.classList.add('active');
-        }
-
-        if (activeViewIndicator) {
-          activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--mint-bright); font-weight:800;">● DESK ${activeDesk} WORKSPACE</span>`;
-        }
-
-        ['btn-dispatch', 'btn-vault', 'btn-admin-ops'].forEach(id => {
-          const btn = document.getElementById(id);
-          if (btn) { btn.style.boxShadow = 'none'; btn.style.filter = 'none'; }
-        });
-
-      } else {
-        // HIDE Entire Workspace (Eliminates desk bar, pacing bar, prompt chips & bottom footer)
-        if (ws) {
-          ws.style.display = 'none';
-          ws.style.visibility = 'hidden';
-          ws.classList.remove('active');
-        }
-
-        // Hide sibling subpages
-        Object.keys(subPages).forEach(k => {
-          if (subPages[k]) {
-            subPages[k].style.display = 'none';
-            subPages[k].classList.remove('active');
-          }
-        });
-
-        // ACTIVATE target subpage: Fills 100% of viewport from header to bottom
-        const target = subPages[pageId];
-        if (target) {
-          target.style.display = 'block';
-          target.classList.add('active');
-          target.scrollTop = 0;
-        }
-
-        if (activeViewIndicator) {
-          const labelMap = {
-            'dispatch': '● CENTRAL DISPATCH &amp; CLEARINGHOUSE',
-            'vault': '● PERMANENT ARCHIVE VAULT',
-            'admin': '● ADMIN OPERATIONS &amp; DIAGNOSTICS',
-            'pow': '● FORM AEGIS-POW-101 CERTIFICATE'
-          };
-          activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--amber); font-weight:800;">${labelMap[pageId] || pageId.toUpperCase()}</span>`;
-        }
-
-        const btnMap = {
-          'dispatch': document.getElementById('btn-dispatch'),
-          'vault': document.getElementById('btn-vault'),
-          'admin': document.getElementById('btn-admin-ops')
+        const subPages = {
+          'dispatch': document.getElementById('page-dispatch'),
+          'vault': document.getElementById('page-vault'),
+          'admin': document.getElementById('page-admin'),
+          'pow': document.getElementById('page-pow')
         };
-        Object.keys(btnMap).forEach(k => {
-          const b = btnMap[k];
-          if (b) {
-            if (k === pageId) {
-              b.style.boxShadow = '0 0 12px rgba(52,211,153,0.5)';
-              b.style.filter = 'brightness(1.3)';
-            } else {
-              b.style.boxShadow = 'none';
-              b.style.filter = 'none';
+
+        if (pageId === 'workspace') {
+          // Hide all subpages
+          Object.keys(subPages).forEach(k => {
+            const el = subPages[k];
+            if (el) {
+              el.style.display = 'none';
+              el.classList.remove('active');
             }
+          });
+
+          // Unhide workspace
+          if (ws) {
+            ws.style.display = 'flex';
+            ws.style.visibility = 'visible';
+            ws.classList.add('active');
           }
-        });
 
-        if (pageId === 'dispatch') renderDispatchQueue();
-        if (pageId === 'vault') renderArchiveVault();
-        if (pageId === 'admin') renderOperatorSessions();
+          if (activeViewIndicator) {
+            activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--mint-bright); font-weight:800;">● DESK ${typeof activeDesk !== 'undefined' ? activeDesk : 1} WORKSPACE</span>`;
+          }
+
+          ['btn-dispatch', 'btn-vault', 'btn-admin-ops'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) { btn.style.boxShadow = 'none'; btn.style.filter = 'none'; }
+          });
+
+        } else {
+          // Hide workspace completely
+          if (ws) {
+            ws.style.display = 'none';
+            ws.style.visibility = 'hidden';
+            ws.classList.remove('active');
+          }
+
+          // Hide other subpages
+          Object.keys(subPages).forEach(k => {
+            const el = subPages[k];
+            if (el) {
+              el.style.display = 'none';
+              el.classList.remove('active');
+            }
+          });
+
+          // Activate target subpage
+          const target = subPages[pageId];
+          if (target) {
+            target.style.display = (pageId === 'admin') ? 'block' : 'flex';
+            target.classList.add('active');
+            target.scrollTop = 0;
+          } else {
+            console.error(`Target subpage #${pageId} not found in DOM`);
+          }
+
+          if (activeViewIndicator) {
+            const labelMap = {
+              'dispatch': '● CENTRAL DISPATCH &amp; CLEARINGHOUSE',
+              'vault': '● PERMANENT ARCHIVE VAULT',
+              'admin': '● ADMIN OPERATIONS &amp; SYSTEM BOT',
+              'pow': '● FORM AEGIS-POW-101 CERTIFICATE'
+            };
+            activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--amber); font-weight:800;">${labelMap[pageId] || pageId.toUpperCase()}</span>`;
+          }
+
+          // Highlight button
+          const btnMap = {
+            'dispatch': document.getElementById('btn-dispatch'),
+            'vault': document.getElementById('btn-vault'),
+            'admin': document.getElementById('btn-admin-ops')
+          };
+          Object.keys(btnMap).forEach(k => {
+            const b = btnMap[k];
+            if (b) {
+              if (k === pageId) {
+                b.style.boxShadow = '0 0 12px rgba(52,211,153,0.5)';
+                b.style.filter = 'brightness(1.3)';
+              } else {
+                b.style.boxShadow = 'none';
+                b.style.filter = 'none';
+              }
+            }
+          });
+
+          // Trigger renders
+          if (pageId === 'dispatch' && typeof renderDispatchQueue === 'function') renderDispatchQueue();
+          if (pageId === 'vault' && typeof renderArchiveVault === 'function') renderArchiveVault();
+          if (pageId === 'admin' && typeof renderOperatorSessions === 'function') renderOperatorSessions();
+        }
+
+        if (typeof updateBadgeCounters === 'function') updateBadgeCounters();
+      } catch (err) {
+        console.error("switchPage error:", err);
       }
-
-      updateBadgeCounters();
     }
 
     function openSysBotDrawer(e) {
       if (e) e.stopPropagation();
-      // First switch to admin page where SYS BOT resides
       switchPage('admin');
-      // Scroll directly to sys bot terminal and flash border
-      const sysBotEl = document.getElementById('sys-bot-terminal') || document.querySelector('.admin-section');
-      if (sysBotEl) {
-        sysBotEl.scrollIntoView({ behavior: 'smooth' });
-        sysBotEl.style.outline = '2px solid #e879f9';
-        setTimeout(() => { sysBotEl.style.outline = 'none'; }, 1500);
-      }
-      appendMsg('SYS BOT', '🤖 <strong>SYSTEM MAINTENANCE BOT:</strong> Console active under Administrative Authority (Casey Brown / USAF Veteran). Ready for diagnostics or parameter updates.');
-    }
-
-    // Pop out visual in dedicated window or expand canvas
-    function popOutVisual() {
-      const visualCol = document.querySelector('.interactive-column');
-      if (visualCol) {
-        if (visualCol.style.position === 'fixed') {
-          visualCol.style.position = 'relative';
-          visualCol.style.top = 'auto';
-          visualCol.style.left = 'auto';
-          visualCol.style.width = 'auto';
-          visualCol.style.height = 'auto';
-          visualCol.style.zIndex = 'auto';
-          appendMsg('AEGIS BOT', '🗗 Visual radar restored to default workspace layout.');
-        } else {
-          visualCol.style.position = 'fixed';
-          visualCol.style.top = '80px';
-          visualCol.style.right = '10px';
-          visualCol.style.width = '600px';
-          visualCol.style.height = '650px';
-          visualCol.style.zIndex = '9999';
-          visualCol.style.boxShadow = '0 0 25px rgba(0,0,0,0.9)';
-          appendMsg('AEGIS BOT', '🗗 <strong>POP OUT VISUAL ACTIVE:</strong> Visual radar detached and floating above workspace.');
+      setTimeout(() => {
+        const sysBotEl = document.getElementById('sys-bot-terminal') || document.getElementById('admin-sys-bot-box');
+        if (sysBotEl) {
+          sysBotEl.scrollIntoView({ behavior: 'smooth' });
+          sysBotEl.style.boxShadow = '0 0 25px rgba(232,121,249,0.5)';
+          sysBotEl.style.borderColor = '#e879f9';
+          setTimeout(() => { sysBotEl.style.boxShadow = 'none'; }, 2000);
         }
-      }
+      }, 150);
+      appendMsg('SYS BOT', '🤖 <strong>SYSTEM BOT CONSOLE ACTIVE:</strong> Admin authority verified (Casey Brown / USAF Veteran). Ready for diagnostics, schema rules, or crown parameter updates.');
     }
 
     function toggleFullScreen() {
