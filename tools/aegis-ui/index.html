@@ -1438,11 +1438,10 @@
       console.log(`[NAV ROUTER] Switching view cleanly to: ${pageId}`);
 
       const ws = document.getElementById('page-workspace');
-      const deskBar = document.querySelector('.desk-bar');
-      const stepBar = document.getElementById('step-bar-container');
+      const bottomBar = document.getElementById('workspace-bottom-bar') || document.querySelector('.bottom-bar');
       const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
 
-      // Subpages list
+      // Subpages map
       const subPages = {
         'dispatch': document.getElementById('page-dispatch'),
         'vault': document.getElementById('page-vault'),
@@ -1459,14 +1458,13 @@
           }
         });
 
-        // RESTORE Workspace & Bars
+        // RESTORE Workspace & Bottom Bar
         if (ws) {
-          ws.style.display = 'grid';
+          ws.style.display = 'flex';
           ws.style.visibility = 'visible';
           ws.classList.add('active');
         }
-        if (deskBar) deskBar.style.display = 'flex';
-        if (stepBar) stepBar.style.display = 'flex';
+        if (bottomBar) bottomBar.style.display = 'flex';
 
         if (activeViewIndicator) {
           activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--mint-bright); font-weight:800;">● DESK ${activeDesk} WORKSPACE</span>`;
@@ -1479,14 +1477,13 @@
         });
 
       } else {
-        // HIDE Workspace & Bars completely to prevent any canvas bleed or distortion
+        // HIDE Workspace & Bottom Bar completely
         if (ws) {
           ws.style.display = 'none';
           ws.style.visibility = 'hidden';
           ws.classList.remove('active');
         }
-        if (deskBar) deskBar.style.display = 'none';
-        if (stepBar) stepBar.style.display = 'none';
+        if (bottomBar) bottomBar.style.display = 'none';
 
         // Hide all other subpages
         Object.keys(subPages).forEach(k => {
@@ -1496,15 +1493,15 @@
           }
         });
 
-        // SHOW only the requested target page
+        // SHOW target page at top of viewport
         const target = subPages[pageId];
         if (target) {
           target.style.display = 'block';
           target.classList.add('active');
-          target.scrollTop = 0; // scroll to top cleanly
+          target.scrollTop = 0;
         }
 
-        // Update active view pill
+        // Update active view label
         if (activeViewIndicator) {
           const labelMap = {
             'dispatch': '● CENTRAL DISPATCH &amp; CLEARINGHOUSE',
@@ -1534,7 +1531,7 @@
           }
         });
 
-        // Trigger dynamic page data render
+        // Render data for target page
         if (pageId === 'dispatch') renderDispatchQueue();
         if (pageId === 'vault') renderArchiveVault();
         if (pageId === 'admin') renderOperatorSessions();
