@@ -578,8 +578,8 @@
     <div class="header-actions">
       <button class="btn-action" id="btn-fullscreen" onclick="toggleFullScreen()" style="border-color:var(--mint); color:var(--mint-bright); background:rgba(16,185,129,0.08);">⛶ FULL SCREEN</button>
       <button class="btn-action" onclick="popOutVisual()" style="border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.08);">⧉ POP OUT VISUAL</button>
-      <button class="btn-action btn-dispatch" id="tab-btn-dispatch" onclick="switchPage('dispatch')">CENTRAL DISPATCH ( <span id="dispatch-count">1</span> )</button>
-      <button class="btn-action btn-archive" id="tab-btn-vault" onclick="switchPage('vault')">📁 ARCHIVE VAULT ( <span id="vault-count">1</span> )</button>
+      <button class="btn-action btn-dispatch" id="tab-btn-dispatch" onclick="switchPage('dispatch')">CENTRAL DISPATCH ( <span id="dispatch-count">0</span> )</button>
+      <button class="btn-action btn-archive" id="tab-btn-vault" onclick="switchPage('vault')">📁 ARCHIVE VAULT ( <span id="vault-count">0</span> )</button>
       <button class="btn-action btn-admin" id="tab-btn-admin" onclick="switchPage('admin')">ADMIN OPS</button>
       <button class="btn-action" id="tab-btn-sysbot" onclick="accessSysBotGate()" style="border-color:#a855f7; color:#c084fc; background:rgba(168,85,247,0.12); font-weight:800;"><span style="font-size:9px; background:rgba(168,85,247,0.25); padding:1px 4px; border-radius:3px; margin-right:3px;">🔒 ADMIN</span>🤖 SYS BOT</button>
       <button class="btn-action" id="btn-new-target" onclick="nextTarget()" style="border-color:var(--mint); color:var(--mint-bright); background:rgba(16,185,129,0.12);">+ NEW INVESTIGATION</button>
@@ -1435,13 +1435,12 @@
 
     // PAGE SWITCHER
     function switchPage(pageId) {
-      console.log(`[NAV ROUTER] Switching view cleanly to: ${pageId}`);
+      console.log(`[NAV ROUTER] Switching to: ${pageId}`);
 
       const ws = document.getElementById('page-workspace');
-      const bottomBar = document.getElementById('workspace-bottom-bar') || document.querySelector('.bottom-bar');
+      const bottomBar = document.querySelector('.bottom-bar');
       const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
 
-      // Subpages map
       const subPages = {
         'dispatch': document.getElementById('page-dispatch'),
         'vault': document.getElementById('page-vault'),
@@ -1485,7 +1484,7 @@
         }
         if (bottomBar) bottomBar.style.display = 'none';
 
-        // Hide all other subpages
+        // Hide other subpages
         Object.keys(subPages).forEach(k => {
           if (subPages[k]) {
             subPages[k].style.display = 'none';
@@ -1493,7 +1492,7 @@
           }
         });
 
-        // SHOW target page at top of viewport
+        // SHOW target subpage full-screen right under the header
         const target = subPages[pageId];
         if (target) {
           target.style.display = 'block';
@@ -1536,6 +1535,8 @@
         if (pageId === 'vault') renderArchiveVault();
         if (pageId === 'admin') renderOperatorSessions();
       }
+
+      updateBadgeCounters();
     }
 
     function openSysBotDrawer(e) {
