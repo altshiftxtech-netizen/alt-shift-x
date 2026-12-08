@@ -605,6 +605,20 @@
   </div>
 
   <!-- Operational Step Gates -->
+  <!-- Operational Pacing Governor Ribbon -->
+  <div style="background:#020b05; border-bottom:1px solid rgba(52,211,153,0.25); padding:4px 12px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:800; color:var(--mint-bright);">⏱️ OPERATIONAL DISCOVERY PACE:</span>
+      <button class="step-chip active" id="pace-surge" onclick="setPacing('SURGE')" style="border-color:var(--amber); color:var(--amber); background:rgba(245,158,11,0.12); font-size:9px; padding:2px 8px;">⚡ HIGH-SURGE (24-48h Freeze)</button>
+      <button class="step-chip" id="pace-steady" onclick="setPacing('STEADY')" style="font-size:9px; padding:2px 8px;">⚖️ STEADY DISCOVERY (30 Days)</button>
+      <button class="step-chip" id="pace-relaxed" onclick="setPacing('RELAXED')" style="font-size:9px; padding:2px 8px;">☕ LOW-DRAG / COLD DOCKET (Self-Paced)</button>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:9px; color:var(--cyan); display:flex; align-items:center; gap:6px;">
+      <span>🎁 TURN-KEY DISCOVERY PACKAGE:</span>
+      <span style="color:var(--mint-bright); font-weight:800;">PRE-BATES INDEXED &bull; FRE 902(14) STAMPED</span>
+    </div>
+  </div>
+
   <div class="step-bar" id="step-bar-container">
     <div class="step-chip active" id="step-btn-1" onclick="selectStepGate(1)">1. DOSSIER &amp; TARGET</div>
     <div class="step-chip" id="step-btn-2" onclick="selectStepGate(2)">2. MISCONDUCT &amp; STATUTES</div>
@@ -1985,6 +1999,28 @@
       5: "GATE 5 ACTIVE: Select transmittal destination and review pre-written ex parte TRO language."
     };
 
+        // ==================== OPERATIONAL DISCOVERY PACING GOVERNOR ====================
+    let currentPacing = 'SURGE';
+
+    function setPacing(pace) {
+      currentPacing = pace;
+      ['surge', 'steady', 'relaxed'].forEach(p => {
+        const btn = document.getElementById(`pace-${p}`);
+        if (btn) btn.classList.remove('active');
+      });
+
+      const activeBtn = document.getElementById(`pace-${pace.toLowerCase()}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (pace === 'SURGE') {
+        appendMsg('AEGIS BOT', '⚡ <strong>PACING: HIGH-GEAR SURGE ENGAGED.</strong> Prioritizing 24–48h capital flight windows and immediate SDNY correspondent escrow freezes.');
+      } else if (pace === 'STEADY') {
+        appendMsg('AEGIS BOT', '⚖️ <strong>PACING: STEADY DISCOVERY ENGAGED.</strong> Prioritizing standard 30-day civil paper-trail investigations, corporate veil piercings, and documentary audits.');
+      } else {
+        appendMsg('AEGIS BOT', '☕ <strong>PACING: LOW-DRAG / COLD DOCKET ENGAGED.</strong> Loaded deep historical asset tracing and cold-case maritime ledgers. Self-paced, zero-urgency docket for thorough review.');
+      }
+    }
+
     function selectStepGate(gateNum) {
       currentGate = gateNum;
       for (let i = 1; i <= 5; i++) {
@@ -2323,6 +2359,19 @@
           </div>
 
           <!-- Section II: Notation of 5-Gate Process & Evidentiary Proof of Work -->
+          <!-- Section II-B: The Attorney Discovery Prize Box & Bates Index -->
+          <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.3); border-radius:6px; padding:12px 16px;">
+            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:11px; font-weight:800; display:flex; justify-content:space-between;">
+              <span>SECTION II-B: PRE-BATES INDEXED DISCOVERY SCHEDULE // ATTORNEY READY</span>
+              <span style="color:var(--amber);">TURN-KEY PROBABLE CAUSE BINDER</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:6px; font-size:10px; font-family:var(--font-mono);">
+              <div>• <strong>EX-01 (Financial):</strong> SWIFT MT103 Intermediary Escrow Wire Ledger (TRUS-00101 to 00104)</div>
+              <div>• <strong>EX-02 (Corporate):</strong> German/UAE Corporate Registrar Certified Extraction (TRUS-00105 to 00118)</div>
+              <div>• <strong>EX-03 (Technical):</strong> C2 IP Handshake Logs &amp; Orbital SAR Imagery (TRUS-00119 to 00124)</div>
+              <div>• <strong>EX-04 (Judicial):</strong> Pre-Drafted Rule 65 Ex Parte TRO Motion &amp; Proposed Order</div>
+            </div>
+          </div>
           <div style="margin-top:12px;">
             <div style="color:var(--cyan); font-family:var(--font-mono); font-size:10px; font-weight:800;">SECTION II: 5-GATE NOTATION OF PROCESS &amp; FORENSIC WORK PERFORMED</div>
             <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:8px; margin-top:4px; font-size:9.5px; display:flex; flex-direction:column; gap:4px;">
@@ -2446,6 +2495,19 @@
           </div>
 
           <!-- Section II: Notation of 5-Gate Process & Evidentiary Proof of Work -->
+          <!-- Section II-B: The Attorney Discovery Prize Box & Bates Index -->
+          <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.3); border-radius:6px; padding:12px 16px;">
+            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:11px; font-weight:800; display:flex; justify-content:space-between;">
+              <span>SECTION II-B: PRE-BATES INDEXED DISCOVERY SCHEDULE // ATTORNEY READY</span>
+              <span style="color:var(--amber);">TURN-KEY PROBABLE CAUSE BINDER</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:6px; font-size:10px; font-family:var(--font-mono);">
+              <div>• <strong>EX-01 (Financial):</strong> SWIFT MT103 Intermediary Escrow Wire Ledger (TRUS-00101 to 00104)</div>
+              <div>• <strong>EX-02 (Corporate):</strong> German/UAE Corporate Registrar Certified Extraction (TRUS-00105 to 00118)</div>
+              <div>• <strong>EX-03 (Technical):</strong> C2 IP Handshake Logs &amp; Orbital SAR Imagery (TRUS-00119 to 00124)</div>
+              <div>• <strong>EX-04 (Judicial):</strong> Pre-Drafted Rule 65 Ex Parte TRO Motion &amp; Proposed Order</div>
+            </div>
+          </div>
           <div style="margin-top:14px;">
             <div style="color:var(--cyan); font-family:var(--font-mono); font-size:10.5px; font-weight:800; text-transform:uppercase;">
               SECTION II: 5-GATE NOTATION OF PROCESS &amp; FORENSIC WORK PERFORMED
