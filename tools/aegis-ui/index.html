@@ -1435,68 +1435,112 @@
 
     // PAGE SWITCHER
     function switchPage(pageId) {
-      console.log(`[NAV] Switching view to: ${pageId}`);
+      console.log(`[NAV ROUTER] Switching view cleanly to: ${pageId}`);
 
-      // All possible page containers
-      const pages = {
-        'workspace': document.getElementById('page-workspace'),
+      const ws = document.getElementById('page-workspace');
+      const deskBar = document.querySelector('.desk-bar');
+      const stepBar = document.getElementById('step-bar-container');
+      const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
+
+      // Subpages list
+      const subPages = {
         'dispatch': document.getElementById('page-dispatch'),
         'vault': document.getElementById('page-vault'),
         'admin': document.getElementById('page-admin'),
         'pow': document.getElementById('page-pow')
       };
 
-      // Hide all pages cleanly
-      Object.keys(pages).forEach(key => {
-        const el = pages[key];
-        if (el) {
-          el.style.display = 'none';
-          el.classList.remove('active');
-        }
-      });
-
-      // Show the requested page
-      const targetPage = pages[pageId];
-      if (targetPage) {
-        if (pageId === 'workspace') {
-          targetPage.style.display = 'grid'; // Workspace is a CSS grid
-        } else {
-          targetPage.style.display = 'block'; // Others are block containers
-        }
-        targetPage.classList.add('active');
-      }
-
-      // Update button highlight states
-      const navBtnMap = {
-        'dispatch': document.getElementById('btn-dispatch'),
-        'vault': document.getElementById('btn-vault'),
-        'admin': document.getElementById('btn-admin-ops')
-      };
-
-      Object.keys(navBtnMap).forEach(key => {
-        const btn = navBtnMap[key];
-        if (btn) {
-          if (key === pageId) {
-            btn.style.boxShadow = '0 0 10px rgba(52,211,153,0.5)';
-            btn.style.filter = 'brightness(1.25)';
-          } else {
-            btn.style.boxShadow = 'none';
-            btn.style.filter = 'none';
+      if (pageId === 'workspace') {
+        // HIDE all subpages
+        Object.keys(subPages).forEach(k => {
+          if (subPages[k]) {
+            subPages[k].style.display = 'none';
+            subPages[k].classList.remove('active');
           }
-        }
-      });
+        });
 
-      // Special page actions
-      if (pageId === 'dispatch') {
-        renderDispatchQueue();
-      } else if (pageId === 'vault') {
-        renderArchiveVault();
-      } else if (pageId === 'admin') {
-        renderOperatorSessions();
+        // RESTORE Workspace & Bars
+        if (ws) {
+          ws.style.display = 'grid';
+          ws.style.visibility = 'visible';
+          ws.classList.add('active');
+        }
+        if (deskBar) deskBar.style.display = 'flex';
+        if (stepBar) stepBar.style.display = 'flex';
+
+        if (activeViewIndicator) {
+          activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--mint-bright); font-weight:800;">● DESK ${activeDesk} WORKSPACE</span>`;
+        }
+
+        // Reset nav button highlights
+        ['btn-dispatch', 'btn-vault', 'btn-admin-ops'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) { btn.style.boxShadow = 'none'; btn.style.filter = 'none'; }
+        });
+
+      } else {
+        // HIDE Workspace & Bars completely to prevent any canvas bleed or distortion
+        if (ws) {
+          ws.style.display = 'none';
+          ws.style.visibility = 'hidden';
+          ws.classList.remove('active');
+        }
+        if (deskBar) deskBar.style.display = 'none';
+        if (stepBar) stepBar.style.display = 'none';
+
+        // Hide all other subpages
+        Object.keys(subPages).forEach(k => {
+          if (subPages[k]) {
+            subPages[k].style.display = 'none';
+            subPages[k].classList.remove('active');
+          }
+        });
+
+        // SHOW only the requested target page
+        const target = subPages[pageId];
+        if (target) {
+          target.style.display = 'block';
+          target.classList.add('active');
+          target.scrollTop = 0; // scroll to top cleanly
+        }
+
+        // Update active view pill
+        if (activeViewIndicator) {
+          const labelMap = {
+            'dispatch': '● CENTRAL DISPATCH &amp; CLEARINGHOUSE',
+            'vault': '● PERMANENT ARCHIVE VAULT',
+            'admin': '● ADMIN OPERATIONS &amp; DIAGNOSTICS',
+            'pow': '● FORM AEGIS-POW-101 CERTIFICATE'
+          };
+          activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--amber); font-weight:800;">${labelMap[pageId] || pageId.toUpperCase()}</span>`;
+        }
+
+        // Highlight active nav button
+        const btnMap = {
+          'dispatch': document.getElementById('btn-dispatch'),
+          'vault': document.getElementById('btn-vault'),
+          'admin': document.getElementById('btn-admin-ops')
+        };
+        Object.keys(btnMap).forEach(k => {
+          const b = btnMap[k];
+          if (b) {
+            if (k === pageId) {
+              b.style.boxShadow = '0 0 12px rgba(52,211,153,0.5)';
+              b.style.filter = 'brightness(1.3)';
+            } else {
+              b.style.boxShadow = 'none';
+              b.style.filter = 'none';
+            }
+          }
+        });
+
+        // Trigger dynamic page data render
+        if (pageId === 'dispatch') renderDispatchQueue();
+        if (pageId === 'vault') renderArchiveVault();
+        if (pageId === 'admin') renderOperatorSessions();
       }
     }
 
-    // SYS BOT dedicated drawer toggle
     function openSysBotDrawer(e) {
       if (e) e.stopPropagation();
       // First switch to admin page where SYS BOT resides
