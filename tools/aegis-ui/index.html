@@ -1043,27 +1043,27 @@
 
 
       <!-- PAGE 6: DEDICATED FULL-PAGE FORM AEGIS-POW-101 VIEW -->
-    <div class="page-view" id="page-pow">
-      <div class="fullpage-container">
-        
-        <div class="page-title-bar">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="page-title" style="color:var(--amber);">📜 FORM AEGIS-POW-101 // NOTATION OF PROCESS &amp; PROOF OF WORK</span>
-            <span style="background:rgba(16,185,129,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:2px 8px; border-radius:10px;">FRE 902(14) SELF-AUTHENTICATING RECORD</span>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-action" onclick="copyPowToClipboard()" style="border-color:var(--cyan); color:var(--cyan);">📋 COPY NOTATION</button>
-            <button class="btn-action" onclick="window.print()" style="border-color:var(--mint-bright); color:var(--mint-bright);">🖨️ PRINT / PDF EXPORT</button>
-            <button class="btn-action" onclick="switchPage('vault')" style="border-color:var(--amber); color:var(--amber);">&larr; BACK TO ARCHIVE VAULT</button>
-          </div>
+    <div class="page-view" id="page-pow" style="flex:1; flex-direction:column; min-height:0; overflow-y:auto; background:#010502; padding:10px 16px;">
+      
+      <!-- Top Action Ribbon (Fixed Top Flow) -->
+      <div style="max-width:1200px; margin:0 auto 12px auto; width:100%; display:flex; justify-content:space-between; align-items:center; background:rgba(4,18,10,0.98); border:1px solid var(--card-border); border-radius:6px; padding:8px 16px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-family:var(--font-mono); font-weight:900; font-size:12.5px; color:var(--amber); letter-spacing:0.06em;">📜 FORM AEGIS-POW-101 // EVIDENTIARY PROOF OF WORK</span>
+          <span style="background:rgba(16,185,129,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:8.5px; font-weight:800; padding:2px 8px; border-radius:4px;">FRE 902(14) CERTIFIED</span>
         </div>
-
-        <!-- Rendered Certificate Content -->
-        <div id="pow-page-content" style="display:flex; flex-direction:column; gap:12px;">
-          <!-- Dynamically populated by renderPowPage() -->
+        <div style="display:flex; gap:8px;">
+          <button class="btn-action" onclick="copyPowToClipboard()" style="border-color:var(--cyan); color:var(--cyan);">📋 COPY NOTATION</button>
+          <button class="btn-action" onclick="window.print()" style="border-color:var(--mint-bright); color:var(--mint-bright);">🖨️ PRINT / PDF</button>
+          <button class="btn-action" onclick="switchPage('vault')" style="border-color:var(--cyan); color:var(--cyan); background:rgba(56,189,248,0.08);">📁 ARCHIVE VAULT</button>
+          <button class="btn-action" onclick="switchPage('workspace')" style="border-color:var(--mint); color:var(--mint-bright); background:rgba(16,185,129,0.15); font-weight:800;">&larr; BACK TO INVESTIGATION</button>
         </div>
-
       </div>
+
+      <!-- Formal Full-Canvas Legal Document Container -->
+      <div id="pow-page-content" style="max-width:1200px; margin:0 auto; width:100%; display:flex; flex-direction:column; gap:12px;">
+        <!-- Dynamically rendered via renderPowPage() -->
+      </div>
+
     </div>
 <!-- Footer Strip -->
   <footer class="seal-strip">
@@ -2209,7 +2209,6 @@
     let activePowCase = null;
 
     function viewProofOfWorkPage(caseCode) {
-      // Find target record in Archive Vault, Dispatch Queue, or Active Workspace
       const record = vaultArchive.find(v => v.code === caseCode) || 
                      dispatchQueue.find(d => d.code === caseCode) ||
                      (currentTarget && currentTarget.code === caseCode ? currentTarget : null) ||
@@ -2218,6 +2217,13 @@
       activePowCase = record;
       renderPowPage(record);
       switchPage('pow');
+
+      // Force immediate top scroll so certificate never drops to bottom
+      setTimeout(() => {
+        const pageEl = document.getElementById('page-pow');
+        if (pageEl) pageEl.scrollTop = 0;
+        window.scrollTo(0, 0);
+      }, 10);
     }
 
     function renderPowPage(record) {
