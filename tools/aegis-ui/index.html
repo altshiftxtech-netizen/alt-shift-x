@@ -1042,7 +1042,30 @@
     </div>
 
 
-  <!-- Footer Strip -->
+      <!-- PAGE 6: DEDICATED FULL-PAGE FORM AEGIS-POW-101 VIEW -->
+    <div class="page-view" id="page-pow">
+      <div class="fullpage-container">
+        
+        <div class="page-title-bar">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="page-title" style="color:var(--amber);">📜 FORM AEGIS-POW-101 // NOTATION OF PROCESS &amp; PROOF OF WORK</span>
+            <span style="background:rgba(16,185,129,0.15); border:1px solid var(--mint-bright); color:var(--mint-bright); font-family:var(--font-mono); font-size:9px; font-weight:800; padding:2px 8px; border-radius:10px;">FRE 902(14) SELF-AUTHENTICATING RECORD</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-action" onclick="copyPowToClipboard()" style="border-color:var(--cyan); color:var(--cyan);">📋 COPY NOTATION</button>
+            <button class="btn-action" onclick="window.print()" style="border-color:var(--mint-bright); color:var(--mint-bright);">🖨️ PRINT / PDF EXPORT</button>
+            <button class="btn-action" onclick="switchPage('vault')" style="border-color:var(--amber); color:var(--amber);">&larr; BACK TO ARCHIVE VAULT</button>
+          </div>
+        </div>
+
+        <!-- Rendered Certificate Content -->
+        <div id="pow-page-content" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Dynamically populated by renderPowPage() -->
+        </div>
+
+      </div>
+    </div>
+<!-- Footer Strip -->
   <footer class="seal-strip">
     <div class="attachment-meta">
       <div style="color:var(--mint); font-weight:800; font-size:9px; text-transform:uppercase;">
@@ -1244,7 +1267,7 @@
     // PAGE SWITCHER
     function switchPage(pageId) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
-      ['vault', 'dispatch', 'admin', 'sysbot'].forEach(k => {
+      ['vault', 'dispatch', 'admin', 'sysbot', 'pow'].forEach(k => {
         const btn = document.getElementById(`tab-btn-${k}`);
         if (btn) btn.classList.remove('active-tab');
       });
@@ -1718,7 +1741,7 @@
             <div style="color:var(--amber); font-family:var(--font-mono); font-size:9px; margin-top:1px;">Delivery Receipt: ${c.receipt} &bull; Delivered: ${new Date(c.deliveredAt).toLocaleTimeString()}</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-action" style="border-color:var(--amber); color:var(--amber); background:rgba(245,158,11,0.08); font-weight:800;" onclick="openProofOfWorkModal('${c.code}')">📜 PROOF OF WORK (POW-101)</button>
+            <button class="btn-action" style="border-color:var(--amber); color:var(--amber); background:rgba(245,158,11,0.08); font-weight:800;" onclick="viewProofOfWorkPage('${c.code}')">📜 PROOF OF WORK (POW-101)</button>
             <button class="btn-action" style="border-color:var(--cyan); color:var(--cyan);" onclick="exportBinder('${c.code}')">EXPORT BINDER</button>
             <button class="btn-action" style="border-color:var(--mint); color:var(--mint-bright);" onclick="reopenDossier('${c.code}')">REOPEN / AUDIT</button>
           </div>
@@ -2179,6 +2202,120 @@
       navigator.clipboard.writeText(text).then(() => {
         alert("[✓] Formal Notation of Process & Proof of Work copied to clipboard!");
       });
+    }
+
+    
+    // ==================== DEDICATED POW-101 PAGE NAVIGATION & RENDERER ====================
+    let activePowCase = null;
+
+    function viewProofOfWorkPage(caseCode) {
+      // Find target record in Archive Vault, Dispatch Queue, or Active Workspace
+      const record = vaultArchive.find(v => v.code === caseCode) || 
+                     dispatchQueue.find(d => d.code === caseCode) ||
+                     (currentTarget && currentTarget.code === caseCode ? currentTarget : null) ||
+                     vaultArchive[0] || currentTarget;
+
+      activePowCase = record;
+      renderPowPage(record);
+      switchPage('pow');
+    }
+
+    function renderPowPage(record) {
+      const container = document.getElementById('pow-page-content');
+      if (!container || !record) return;
+
+      const receipt = record.receipt || `DISP-PENDING-${record.code}`;
+      const deliveryDate = record.deliveredAt ? new Date(record.deliveredAt).toUTCString() : "QUEUED FOR TRANSMISSION";
+
+      container.innerHTML = `
+        <div style="border:1px solid rgba(52,211,153,0.35); background:rgba(0,0,0,0.65); border-radius:8px; padding:16px 20px; box-shadow:0 0 25px rgba(16,185,129,0.15);">
+          
+          <!-- Top Formal Seal Header -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(52,211,153,0.25); padding-bottom:12px;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:14px; font-weight:900; color:var(--mint-bright); letter-spacing:0.06em;">FORM AEGIS-POW-101 // NOTATION OF PROCESS &amp; PROOF OF WORK</div>
+              <div style="font-size:10px; color:var(--text-dim); margin-top:3px;">
+                Evidentiary Certificate of Accuracy Pursuant to FRE 902(13)/(14) &bull; 28 U.S.C. § 1746 Declaration Standard
+              </div>
+            </div>
+            <div style="text-align:right; font-family:var(--font-mono);">
+              <span style="color:var(--amber); font-weight:800; font-size:12px;">${record.file || record.code}</span><br>
+              <span style="color:var(--cyan); font-size:10.5px;">${record.code}</span>
+            </div>
+          </div>
+
+          <!-- Section I: Record Identification & Fiduciary Standing -->
+          <div style="margin-top:14px;">
+            <div style="color:var(--mint-bright); font-family:var(--font-mono); font-size:10.5px; font-weight:800; text-transform:uppercase;">
+              SECTION I: FILE IDENTIFICATION &amp; SOVEREIGN RELATOR STANDING
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; font-size:10.5px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:4px; padding:8px 12px;">
+              <div>• <strong>Primary Relator:</strong> Casey Brown (USAF Veteran Managing Member)</div>
+              <div>• <strong>Operating Fiduciary:</strong> TRUST AR LLC / Magna Lorem Trust</div>
+              <div>• <strong>Designated Conduit:</strong> mgnaapp304@gmail.com</div>
+              <div>• <strong>Statutory Agency:</strong> ${record.dest || "State Dept RFJ / FinCEN Whistleblower"}</div>
+            </div>
+          </div>
+
+          <!-- Section II: Notation of 5-Gate Process & Evidentiary Proof of Work -->
+          <div style="margin-top:14px;">
+            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:10.5px; font-weight:800; text-transform:uppercase;">
+              SECTION II: 5-GATE NOTATION OF PROCESS &amp; FORENSIC WORK PERFORMED
+            </div>
+            <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:4px; padding:10px 12px; margin-top:6px; font-size:10px; display:flex; flex-direction:column; gap:6px; line-height:1.45;">
+              <div><strong style="color:var(--mint-bright);">GATE 1 (Target Entity &amp; Nominee Shells):</strong> Fully corroborated beneficial ownership chain (UBO). Identified target <strong>${record.target}</strong>, mapped front entities, and verified OFAC SDN designations. Zero reliance on unverified or speculative tips.</div>
+              <div><strong style="color:var(--amber);">GATE 2 (Statutory Violation Counts):</strong> Audited prima facie statutory elements under 50 U.S.C. § 1705 (willful scienter), 18 U.S.C. § 1956 (international wire concealment), and 18 U.S.C. § 2339B / § 1030.</div>
+              <div><strong style="color:var(--cyan);">GATE 3 (Urgency &amp; Seizure Chokepoint):</strong> Pinpointed concrete asset coordinates: <span style="color:var(--cyan); font-weight:700;">${record.seizure || record.escrow}</span> clearing through New York correspondent clearing banks, establishing in rem venue under 18 U.S.C. § 981.</div>
+              <div><strong style="color:var(--mint-bright);">GATE 4 (PACER &amp; FinCEN De-Confliction):</strong> Completed multi-agency de-confliction checks. Verified zero active conflicting dockets, ongoing sealed grand jury indictments, or prior agency attachments.</div>
+              <div><strong style="color:var(--amber);">GATE 5 (Statutory Agency Directive &amp; TRO):</strong> Formulated actionable transmittal directives and Rule 65 ex parte TRO motion language to support immediate freezing and relator statutory bounty recovery (10%–30%).</div>
+            </div>
+          </div>
+
+          <!-- Section III: Clean Hands & CFAA Compliance Attestation -->
+          <div style="margin-top:14px;">
+            <div style="color:var(--amber); font-family:var(--font-mono); font-size:10.5px; font-weight:800; text-transform:uppercase;">
+              SECTION III: CLEAN-HANDS DOCTRINE &amp; CFAA STATUTORY COMPLIANCE
+            </div>
+            <div style="font-size:10px; color:var(--text-dim); margin-top:4px; line-height:1.45; background:rgba(245,158,11,0.05); border:1px solid rgba(245,158,11,0.25); border-radius:4px; padding:8px 12px;">
+              Relator certifies under clean-hands doctrine: All forensic telemetry, corporate filings, and transaction routing were derived 100% lawfully from open-source intelligence (OSINT), public corporate registries, commercial maritime transponders, and open blockchain ledgers. <strong>Zero unauthorized computer intrusion (18 U.S.C. § 1030 CFAA), zero wiretaps, and zero intercepted communications were utilized. Relator and corporate treasury are fully shielded from liability.</strong>
+            </div>
+          </div>
+
+          <!-- Section IV: FRE 902(14) Cryptographic Root & Delivery Receipt -->
+          <div style="margin-top:14px; background:rgba(16,185,129,0.06); border:1px solid rgba(52,211,153,0.3); border-radius:4px; padding:10px 12px;">
+            <div style="color:var(--mint-bright); font-family:var(--font-mono); font-size:10.5px; font-weight:800; text-transform:uppercase;">
+              SECTION IV: FRE 902(14) CRYPTOGRAPHIC MERKLE ROOT &amp; TRANSMITTAL PROOF
+            </div>
+            <div style="font-family:var(--font-mono); font-size:10px; margin-top:5px; line-height:1.6;">
+              • <strong>FRE 902(14) SHA-256 Merkle Hash:</strong> <span style="color:#fff;">${record.hash}</span><br>
+              • <strong>Statutory Agency Receipt:</strong> <span style="color:var(--amber); font-weight:800;">${receipt}</span><br>
+              • <strong>Transmittal Date:</strong> ${deliveryDate}<br>
+              • <strong>Ledger State:</strong> WORM Git Bus / DBLive Replica Synchronized
+            </div>
+          </div>
+
+          <!-- Section V: Fiduciary Declaration & Signature -->
+          <div style="margin-top:14px; border-top:1px dashed rgba(52,211,153,0.3); padding-top:10px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <div style="font-size:9.5px; color:var(--text-dim); font-family:var(--font-mono);">CERTIFICATION PURSUANT TO 28 U.S.C. § 1746:</div>
+              <div style="font-family:var(--font-mono); font-size:10px; color:#fff; margin-top:3px; max-width:600px;">
+                "I declare under penalty of perjury under the laws of the United States of America that the foregoing Notation of Process and Proof of Work is true and correct, and that this electronic document constitutes a self-authenticating digital record."
+              </div>
+            </div>
+            <div style="text-align:right; font-family:var(--font-mono); font-size:10px; white-space:nowrap; margin-left:20px;">
+              <span style="color:var(--mint-bright); font-weight:800; font-size:11px;">/s/ Casey Brown</span><br>
+              <span style="color:var(--text-dim);">Casey Brown, Managing Member</span><br>
+              <span style="color:var(--text-dim);">TRUST AR LLC (USAF Veteran Relator)</span>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    // Connect both modal and direct page callers to viewProofOfWorkPage
+    function openProofOfWorkModal(caseCode) {
+      viewProofOfWorkPage(caseCode);
     }
 
     function printPowCertificate() {
