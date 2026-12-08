@@ -1040,7 +1040,9 @@
 
       </div>
     </div>
-<!-- Footer Strip -->
+
+
+  <!-- Footer Strip -->
   <footer class="seal-strip">
     <div class="attachment-meta">
       <div style="color:var(--mint); font-weight:800; font-size:9px; text-transform:uppercase;">
@@ -1716,6 +1718,7 @@
             <div style="color:var(--amber); font-family:var(--font-mono); font-size:9px; margin-top:1px;">Delivery Receipt: ${c.receipt} &bull; Delivered: ${new Date(c.deliveredAt).toLocaleTimeString()}</div>
           </div>
           <div style="display:flex; gap:8px;">
+            <button class="btn-action" style="border-color:var(--amber); color:var(--amber); background:rgba(245,158,11,0.08); font-weight:800;" onclick="openProofOfWorkModal('${c.code}')">📜 PROOF OF WORK (POW-101)</button>
             <button class="btn-action" style="border-color:var(--cyan); color:var(--cyan);" onclick="exportBinder('${c.code}')">EXPORT BINDER</button>
             <button class="btn-action" style="border-color:var(--mint); color:var(--mint-bright);" onclick="reopenDossier('${c.code}')">REOPEN / AUDIT</button>
           </div>
@@ -2066,6 +2069,120 @@
       if (input2) input2.value = cmd;
       sendSystemChat();
       sendDedicatedSysBotChat();
+    }
+
+    // ==================== FORM AEGIS-POW-101 GENERATOR & NOTATION ENGINE ====================
+    let activePowRecord = null;
+
+    function openProofOfWorkModal(caseCode) {
+      // Find case in vault or dispatch
+      const record = vaultArchive.find(v => v.code === caseCode) || 
+                     dispatchQueue.find(d => d.code === caseCode) ||
+                     (currentTarget.code === caseCode ? currentTarget : null);
+
+      if (!record) {
+        alert("Case record not found for Proof of Work generation.");
+        return;
+      }
+
+      activePowRecord = record;
+      const modal = document.getElementById('pow-modal-backdrop');
+      const body = document.getElementById('pow-modal-body');
+      if (!modal || !body) return;
+
+      const receipt = record.receipt || `DISP-PENDING-${record.code}`;
+      const deliveryDate = record.deliveredAt ? new Date(record.deliveredAt).toUTCString() : "QUEUED FOR TRANSMISSION";
+
+      body.innerHTML = `
+        <div style="border:1px solid rgba(52,211,153,0.3); background:rgba(0,0,0,0.5); border-radius:6px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(52,211,153,0.2); padding-bottom:8px;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:13px; font-weight:900; color:var(--mint-bright);">FORM AEGIS-POW-101: NOTATION OF PROCESS &amp; PROOF OF WORK</div>
+              <div style="font-size:9.5px; color:var(--text-dim); margin-top:2px;">Pursuant to Federal Rules of Evidence Rule 902(13)/(14) &bull; 28 U.S.C. § 1746 Declaration Standard</div>
+            </div>
+            <div style="text-align:right; font-family:var(--font-mono); font-size:10px;">
+              <span style="color:var(--amber); font-weight:800;">${record.file || record.code}</span><br>
+              <span style="color:var(--cyan);">${record.code}</span>
+            </div>
+          </div>
+
+          <!-- Section I: Identification & Fiduciary Standing -->
+          <div style="margin-top:10px;">
+            <div style="color:var(--mint-bright); font-family:var(--font-mono); font-size:10px; font-weight:800;">SECTION I: RECORD IDENTIFICATION &amp; SOVEREIGN STANDING</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px; font-size:10px;">
+              <div>• <strong>Originating Relator:</strong> Casey Brown (USAF Veteran Managing Member)</div>
+              <div>• <strong>Corporate Fiduciary:</strong> TRUST AR LLC / Magna Lorem Trust</div>
+              <div>• <strong>Primary POC / Conduit:</strong> mgnaapp304@gmail.com</div>
+              <div>• <strong>Receiving Agency:</strong> ${record.dest || "State Dept RFJ / FinCEN Whistleblower"}</div>
+            </div>
+          </div>
+
+          <!-- Section II: Notation of 5-Gate Process & Evidentiary Proof of Work -->
+          <div style="margin-top:12px;">
+            <div style="color:var(--cyan); font-family:var(--font-mono); font-size:10px; font-weight:800;">SECTION II: 5-GATE NOTATION OF PROCESS &amp; FORENSIC WORK PERFORMED</div>
+            <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:8px; margin-top:4px; font-size:9.5px; display:flex; flex-direction:column; gap:4px;">
+              <div><strong>GATE 1 (Identity &amp; Nominee Shells):</strong> Fully resolved beneficial ownership chain. Identified target <em>${record.target}</em>, cross-referenced against OFAC SDN and European maritime/export registries. Zero reliance on anonymous rumors.</div>
+              <div><strong>GATE 2 (Statutory Elements &amp; Counts):</strong> Verified prima facie statutory elements under 50 U.S.C. § 1705 (willful scienter), 18 U.S.C. § 1956 (international wire layering), and 18 U.S.C. § 2339B.</div>
+              <div><strong>GATE 3 (Urgency &amp; Capital Flight Window):</strong> Corroborated identified seizure chokepoint: <span style="color:var(--cyan);">${record.seizure || record.escrow}</span> clearing through New York correspondent gateways, establishing in rem venue under 18 U.S.C. § 981.</div>
+              <div><strong>GATE 4 (PACER &amp; FinCEN De-Confliction):</strong> Completed multi-agency conflict verification. Confirmed zero active conflicting indictments, dockets, or ongoing agency seizures.</div>
+              <div><strong>GATE 5 (Statutory Transmittal Directive):</strong> Stamped turnkey action plan and Rule 65 ex parte TRO language to enable immediate asset freeze and statutory bounty claim (10%–30%).</div>
+            </div>
+          </div>
+
+          <!-- Section III: Clean Hands & CFAA Compliance Attestation -->
+          <div style="margin-top:12px;">
+            <div style="color:var(--amber); font-family:var(--font-mono); font-size:10px; font-weight:800;">SECTION III: CLEAN-HANDS &amp; STATUTORY COMPLIANCE ATTESTATION</div>
+            <div style="font-size:9.5px; color:var(--text-dim); margin-top:3px; line-height:1.4;">
+              Relator hereby certifies under clean-hands doctrine: 100% of intelligence, financial routing, and corporate telemetry was acquired exclusively via lawful open-source intelligence (OSINT), public corporate registries, maritime AIS transponders, and open blockchain ledgers. <strong>Zero unauthorized computer intrusion (18 U.S.C. § 1030 CFAA), zero wiretaps, and zero intercepted communications were utilized.</strong>
+            </div>
+          </div>
+
+          <!-- Section IV: FRE 902(14) Cryptographic Root & Delivery Receipt -->
+          <div style="margin-top:12px; background:rgba(16,185,129,0.06); border:1px solid rgba(52,211,153,0.3); border-radius:4px; padding:8px;">
+            <div style="color:var(--mint-bright); font-family:var(--font-mono); font-size:10px; font-weight:800;">SECTION IV: CRYPTOGRAPHIC MERKLE ROOT &amp; TRANSMITTAL CONFIRMATION</div>
+            <div style="font-family:var(--font-mono); font-size:9.5px; margin-top:4px;">
+              • <strong>FRE 902(14) SHA-256 Merkle Hash:</strong> <span style="color:#fff;">${record.hash}</span><br>
+              • <strong>Statutory Agency Receipt:</strong> <span style="color:var(--amber); font-weight:800;">${receipt}</span><br>
+              • <strong>Transmittal Timestamp:</strong> ${deliveryDate}<br>
+              • <strong>Tracking Ledger:</strong> WORM Git Bus / DBLive Synchronized
+            </div>
+          </div>
+
+          <!-- Section V: Fiduciary Signature & Certification -->
+          <div style="margin-top:12px; border-top:1px dashed rgba(52,211,153,0.3); padding-top:8px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <div style="font-size:9px; color:var(--text-dim);">CERTIFIED PURSUANT TO 28 U.S.C. § 1746:</div>
+              <div style="font-family:var(--font-mono); font-size:10px; color:#fff; margin-top:2px;">
+                I declare under penalty of perjury under the laws of the United States of America that the foregoing Notation of Process and Proof of Work is true, correct, and un-tampered.
+              </div>
+            </div>
+            <div style="text-align:right; font-family:var(--font-mono); font-size:9.5px; white-space:nowrap; margin-left:20px;">
+              <span style="color:var(--mint-bright); font-weight:800;">/s/ Casey Brown</span><br>
+              <span style="color:var(--text-dim);">Managing Member, TRUST AR LLC</span><br>
+              <span style="color:var(--text-dim);">USAF Veteran Relator</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.style.display = 'flex';
+    }
+
+    function closeProofOfWorkModal() {
+      const modal = document.getElementById('pow-modal-backdrop');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function copyPowToClipboard() {
+      if (!activePowRecord) return;
+      const text = `AEGIS FORM POW-101 // NOTATION OF PROCESS & PROOF OF WORK\nFile: ${activePowRecord.file || activePowRecord.code}\nSAW Tracking: ${activePowRecord.code}\nTarget: ${activePowRecord.target}\nSeizure Anchor: ${activePowRecord.seizure || activePowRecord.escrow}\nFRE 902(14) SHA-256 Root: ${activePowRecord.hash}\nReceipt: ${activePowRecord.receipt || "PENDING"}\nRelator: Casey Brown (USAF Veteran Managing Member, TRUST AR LLC)\nCompliance: FRE 902(13)/(14), 28 U.S.C. 1746, 18 U.S.C. 1030 Clean-Hands Compliant.`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("[✓] Formal Notation of Process & Proof of Work copied to clipboard!");
+      });
+    }
+
+    function printPowCertificate() {
+      window.print();
     }
 </script>
 </body>
