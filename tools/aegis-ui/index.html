@@ -1435,13 +1435,9 @@
 
     // PAGE SWITCHER
     function switchPage(pageId) {
-      console.log(`[NAV ROUTER] Gating view to: ${pageId}`);
+      console.log(`[NAV ROUTER] Full-canvas gating to: ${pageId}`);
 
       const ws = document.getElementById('page-workspace');
-      const deskBar = document.querySelector('.desk-bar');
-      const stepBar = document.getElementById('step-bar-container');
-      const assistantBanner = document.querySelector('.assistant-banner');
-      const bottomBar = document.querySelector('.bottom-bar');
       const activeViewIndicator = document.getElementById('active-view-indicator') || document.querySelector('.active-view');
 
       const subPages = {
@@ -1460,30 +1456,29 @@
           }
         });
 
-        // RESTORE Workspace & Investigation Ribbons
-        if (ws) { ws.style.display = 'flex'; ws.style.visibility = 'visible'; ws.classList.add('active'); }
-        if (deskBar) deskBar.style.display = 'flex';
-        if (stepBar) stepBar.style.display = 'flex';
-        if (assistantBanner) assistantBanner.style.display = 'flex';
-        if (bottomBar) bottomBar.style.display = 'flex';
+        // RESTORE Full Workspace
+        if (ws) {
+          ws.style.display = 'flex';
+          ws.style.visibility = 'visible';
+          ws.classList.add('active');
+        }
 
         if (activeViewIndicator) {
           activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--mint-bright); font-weight:800;">● DESK ${activeDesk} WORKSPACE</span>`;
         }
 
-        // Reset nav button highlights
         ['btn-dispatch', 'btn-vault', 'btn-admin-ops'].forEach(id => {
           const btn = document.getElementById(id);
           if (btn) { btn.style.boxShadow = 'none'; btn.style.filter = 'none'; }
         });
 
       } else {
-        // HIDE Workspace, Ribbons & Bottom Bar completely (ELIMINATES THE BLACK VOID)
-        if (ws) { ws.style.display = 'none'; ws.style.visibility = 'hidden'; ws.classList.remove('active'); }
-        if (deskBar) deskBar.style.display = 'none';
-        if (stepBar) stepBar.style.display = 'none';
-        if (assistantBanner) assistantBanner.style.display = 'none';
-        if (bottomBar) bottomBar.style.display = 'none';
+        // HIDE Entire Workspace (Eliminates desk bar, pacing bar, prompt chips & bottom footer)
+        if (ws) {
+          ws.style.display = 'none';
+          ws.style.visibility = 'hidden';
+          ws.classList.remove('active');
+        }
 
         // Hide sibling subpages
         Object.keys(subPages).forEach(k => {
@@ -1493,15 +1488,14 @@
           }
         });
 
-        // SHOW requested subpage centered right beneath the header
+        // ACTIVATE target subpage: Fills 100% of viewport from header to bottom
         const target = subPages[pageId];
         if (target) {
-          target.style.display = 'flex';
+          target.style.display = 'block';
           target.classList.add('active');
           target.scrollTop = 0;
         }
 
-        // Update active view label
         if (activeViewIndicator) {
           const labelMap = {
             'dispatch': '● CENTRAL DISPATCH &amp; CLEARINGHOUSE',
@@ -1512,7 +1506,6 @@
           activeViewIndicator.innerHTML = `ACTIVE VIEW: <span style="color:var(--amber); font-weight:800;">${labelMap[pageId] || pageId.toUpperCase()}</span>`;
         }
 
-        // Highlight active nav button
         const btnMap = {
           'dispatch': document.getElementById('btn-dispatch'),
           'vault': document.getElementById('btn-vault'),
@@ -1531,7 +1524,6 @@
           }
         });
 
-        // Dynamic render
         if (pageId === 'dispatch') renderDispatchQueue();
         if (pageId === 'vault') renderArchiveVault();
         if (pageId === 'admin') renderOperatorSessions();
